@@ -1,0 +1,1122 @@
+Compiling 33 files with Solc 0.8.17
+Solc 0.8.17 finished in 68.22s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+  --> src/test/LendingLedger.t.sol:57:9:
+   |
+57 |         address lendingMarket = vm.addr(5201314);
+   |         ^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/test/LendingLedger.t.sol:28:5:
+   |
+28 |     address lendingMarket;
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+  --> src/test/LendingLedger.t.sol:67:9:
+   |
+67 |         address lendingMarket = vm.addr(5201314);
+   |         ^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/test/LendingLedger.t.sol:28:5:
+   |
+28 |     address lendingMarket;
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+  --> src/test/LendingLedger.t.sol:82:9:
+   |
+82 |         address lendingMarket = vm.addr(5201314);
+   |         ^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/test/LendingLedger.t.sol:28:5:
+   |
+28 |     address lendingMarket;
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+  --> src/test/LendingLedger.t.sol:97:9:
+   |
+97 |         uint256 fromEpoch = BLOCK_EPOCH * 5 + 30;
+   |         ^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/test/LendingLedger.t.sol:36:5:
+   |
+36 |     uint256 fromEpoch = BLOCK_EPOCH * 5;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+  --> src/test/LendingLedger.t.sol:98:9:
+   |
+98 |         uint256 toEpoch = BLOCK_EPOCH * 10 - 26;
+   |         ^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/test/LendingLedger.t.sol:38:5:
+   |
+38 |     uint256 toEpoch = BLOCK_EPOCH * 10;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> src/test/LendingLedger.t.sol:106:9:
+    |
+106 |         uint256 fromEpoch = BLOCK_EPOCH * 5;
+    |         ^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/test/LendingLedger.t.sol:36:5:
+   |
+36 |     uint256 fromEpoch = BLOCK_EPOCH * 5;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> src/test/LendingLedger.t.sol:107:9:
+    |
+107 |         uint256 toEpoch = BLOCK_EPOCH * 10;
+    |         ^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> src/test/LendingLedger.t.sol:38:5:
+   |
+38 |     uint256 toEpoch = BLOCK_EPOCH * 10;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> src/test/LendingLedger.t.sol:11:42:
+   |
+11 |     function gauge_relative_weight_write(address _gauge, uint256 _time) external returns (uint256) {
+   |                                          ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> src/test/LendingLedger.t.sol:11:58:
+   |
+11 |     function gauge_relative_weight_write(address _gauge, uint256 _time) external returns (uint256) {
+   |                                                          ^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> src/test/LendingLedger.t.sol:148:9:
+    |
+148 |         uint256 epoch = 0;
+    |         ^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> src/test/LendingLedger.t.sol:163:9:
+    |
+163 |         uint256 epochStart = (block.timestamp / WEEK) * WEEK;
+    |         ^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> src/test/LendingLedger.t.sol:170:9:
+    |
+170 |         uint256 epochEnd = (newTime / WEEK) * WEEK;
+    |         ^^^^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> src/test/LendingLedger.t.sol:11:5:
+   |
+11 |     function gauge_relative_weight_write(address _gauge, uint256 _time) external returns (uint256) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/test/nexus/LedgerInvariant.t.sol:128:49
+    │
+128 │             uint256 rate = ledger.cantoPerBlock((b / EPOCH) * EPOCH);
+    │                                                 ━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:128:17
+    │
+128 │             if (_oldLocked.end > block.timestamp && _oldLocked.delegated > 0) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:132:17
+    │
+132 │             if (_newLocked.end > block.timestamp && _newLocked.delegated > 0) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:176:13
+    │
+176 │         if (block.timestamp > lastPoint.ts) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:189:17
+    │
+189 │             if (iterativeTime > block.timestamp) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:211:17
+    │
+211 │             if (iterativeTime == block.timestamp) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:242:17
+    │
+242 │             if (_oldLocked.end > block.timestamp) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:250:17
+    │
+250 │             if (_newLocked.end > block.timestamp) {
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/test/nexus/LedgerInvariant.t.sol:76:44
+   │
+76 │         ledger.sync_ledger(lenders[l % 3], int256(a));
+   │                                            ━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'int256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/test/nexus/LedgerInvariant.t.sol:86:37
+   │
+86 │         ledger.sync_ledger(lender, -int256(a));
+   │                                     ━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'int256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:293:17
+    │
+293 │         require(locked_.end > block.timestamp, "Lock expired");
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:314:21
+    │
+314 │             require(locked_.end > block.timestamp, "Delegatee lock expired");
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/test/nexus/LedgerInvariant.t.sol:148:53
+    │
+148 │             total += claimed[m][l] + (pending > 0 ? uint256(pending) : 0);
+    │                                                     ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/VotingEscrow.sol:329:17
+    │
+329 │         require(locked_.end <= block.timestamp, "Lock not expired");
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/VotingEscrow.sol:364:16
+    │
+364 │         return (_t / WEEK) * WEEK;
+    │                ━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:129:61
+    │
+129 │                 userOldPoint.slope = _oldLocked.delegated / int128(int256(LOCKTIME));
+    │                                                             ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:129:68
+    │
+129 │                 userOldPoint.slope = _oldLocked.delegated / int128(int256(LOCKTIME));
+    │                                                                    ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:133:61
+    │
+133 │                 userNewPoint.slope = _newLocked.delegated / int128(int256(LOCKTIME));
+    │                                                             ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:133:68
+    │
+133 │                 userNewPoint.slope = _newLocked.delegated / int128(int256(LOCKTIME));
+    │                                                                    ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:275:27
+    │
+275 │         locked_.amount += int128(int256(_value));
+    │                           ━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:275:34
+    │
+275 │         locked_.amount += int128(int256(_value));
+    │                                  ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:277:30
+    │
+277 │         locked_.delegated += int128(int256(_value));
+    │                              ━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:277:37
+    │
+277 │         locked_.delegated += int128(int256(_value));
+    │                                     ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:299:29
+    │
+299 │         newLocked.amount += int128(int256(_value));
+    │                             ━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:299:36
+    │
+299 │         newLocked.amount += int128(int256(_value));
+    │                                    ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:304:36
+    │
+304 │             newLocked.delegated += int128(int256(_value));
+    │                                    ━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:304:43
+    │
+304 │             newLocked.delegated += int128(int256(_value));
+    │                                           ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:316:36
+    │
+316 │             newLocked.delegated += int128(int256(_value));
+    │                                    ━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:316:43
+    │
+316 │             newLocked.delegated += int128(int256(_value));
+    │                                           ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:336:32
+    │
+336 │         newLocked.delegated -= int128(int256(amountToSend));
+    │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:336:39
+    │
+336 │         newLocked.delegated -= int128(int256(amountToSend));
+    │                                       ━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:460:53
+    │
+460 │         upoint.bias = upoint.bias - (upoint.slope * int128(int256(blockTime - upoint.ts)));
+    │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:460:60
+    │
+460 │         upoint.bias = upoint.bias - (upoint.slope * int128(int256(blockTime - upoint.ts)));
+    │                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:523:66
+    │
+523 │             lastPoint.bias = lastPoint.bias - (lastPoint.slope * int128(int256(iterativeTime - lastPoint.ts)));
+    │                                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/VotingEscrow.sol:523:73
+    │
+523 │             lastPoint.bias = lastPoint.bias - (lastPoint.slope * int128(int256(iterativeTime - lastPoint.ts)));
+    │                                                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'int256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+   ╭▸ src/LendingLedger.sol:64:37
+   │
+64 │                     uint256 epoch = (i / BLOCK_EPOCH) * BLOCK_EPOCH; // Rewards and voting weights are aligned on a weekly basis
+   │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:70:48
+   │
+70 │                     market.accCantoPerShare += uint128((cantoReward * 1e18) / marketSupply);
+   │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint128' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:71:50
+   │
+71 │                     market.secRewardsPerShare += uint128((blockDelta * 1e18) / marketSupply); // TODO: Scaling
+   │                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint128' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:89:28
+   │
+89 │             user.amount += uint256(_delta);
+   │                            ━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:90:40
+   │
+90 │             user.rewardDebt += int256((uint256(_delta) * market.accCantoPerShare) / 1e18);
+   │                                        ━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+   ╭▸ src/GaugeController.sol:60:30
+   │
+60 │         uint256 last_epoch = (block.timestamp / WEEK) * WEEK;
+   │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:91:43
+   │
+91 │             user.secRewardDebt += int256((uint256(_delta) * market.secRewardsPerShare) / 1e18);
+   │                                           ━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:93:28
+   │
+93 │             user.amount -= uint256(-_delta);
+   │                            ━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:94:40
+   │
+94 │             user.rewardDebt -= int256((uint256(-_delta) * market.accCantoPerShare) / 1e18);
+   │                                        ━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/GaugeController.sol:76:17
+   │
+76 │             if (t > block.timestamp) break;
+   │                 ━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/GaugeController.sol:88:17
+   │
+88 │             if (t > block.timestamp) time_sum = t;
+   │                 ━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/GaugeController.sol:102:21
+    │
+102 │                 if (t > block.timestamp) break;
+    │                     ━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/GaugeController.sol:114:21
+    │
+114 │                 if (t > block.timestamp) time_weight[_gauge_addr] = t;
+    │                     ━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:95:43
+   │
+95 │             user.secRewardDebt -= int256((uint256(-_delta) * market.secRewardsPerShare) / 1e18);
+   │                                           ━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/GaugeController.sol:160:21
+    │
+160 │         uint256 t = (_time / WEEK) * WEEK;
+    │                     ━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   ╭▸ src/LendingLedger.sol:99:52
+   │
+99 │         lendingMarketTotalBalance[lendingMarket] = uint256(updatedMarketBalance);
+   │                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint256' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/GaugeController.sol:198:29
+    │
+198 │         uint256 next_time = ((block.timestamp + WEEK) / WEEK) * WEEK;
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/LendingLedger.sol:114:55
+    │
+114 │             (bool success, ) = msg.sender.call{value: uint256(cantoToSend)}("");
+    │                                                       ━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/GaugeController.sol:211:29
+    │
+211 │         uint256 next_time = ((block.timestamp + WEEK) / WEEK) * WEEK;
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/GaugeController.sol:255:29
+    │
+255 │         uint256 next_time = ((block.timestamp + WEEK) / WEEK) * WEEK;
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/GaugeController.sol:294:13
+    │
+294 │         if (old_slope.end > block.timestamp) {
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#block-timestamp
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/test/LendingLedger.t.sol:163:30
+    │
+163 │         uint256 epochStart = (block.timestamp / WEEK) * WEEK;
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/GaugeController.sol:253:25
+    │
+253 │         uint256 slope = uint256(uint128(slope_));
+    │                         ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/GaugeController.sol:253:33
+    │
+253 │         uint256 slope = uint256(uint128(slope_));
+    │                                 ━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint128' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/test/LendingLedger.t.sol:170:28
+    │
+170 │         uint256 epochEnd = (newTime / WEEK) * WEEK;
+    │                            ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/test/LendingLedger.t.sol:152:42
+    │
+152 │         assertTrue(lendingMarketTotal == uint256(delta));
+    │                                          ━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/test/LendingLedger.t.sol:175:32
+    │
+175 │         assertEq(totalBalance, uint256(deltaStart) + uint256(deltaEnd));
+    │                                ━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+    ╭▸ src/test/LendingLedger.t.sol:175:54
+    │
+175 │         assertEq(totalBalance, uint256(deltaStart) + uint256(deltaEnd));
+    │                                                      ━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+   ╭▸ src/test/VotingEscrow.t.sol:26:16
+   │
+26 │         return (_t / WEEK) * WEEK;
+   │                ━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/test/GaugeController.t.sol:179:29
+    │
+179 │         uint256 nextEpoch = ((block.timestamp + WEEK) / WEEK) * WEEK;
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+    ╭▸ src/test/GaugeController.t.sol:334:17
+    │
+334 │         vm.warp(((1690836281 + WEEK - 2 days) / WEEK) * WEEK);
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+[32m INFO[0m 
+
+ ================ EVM Fuzzer Start ===================
+
+
+[32m INFO[0m Deploying contract: src/test/nexus/LedgerInvariant.t.sol:LedgerHandler
+[32m INFO[0m Contract src/test/nexus/LedgerInvariant.t.sol:LedgerHandler deployed to: 0xe81d006190ef2e30255def29634add9aa51374f6 -> balacne is 0
+[32m INFO[0m Deploying contract: src/LendingLedger.sol:LendingLedger
+[32m INFO[0m Contract src/LendingLedger.sol:LendingLedger deployed to: 0x451e007bb4c1df1250e05dd92b71e94a30ec484f -> balacne is 0
+[32m INFO[0m Deploying contract: src/GaugeController.sol:GaugeController
+[32m INFO[0m Contract src/GaugeController.sol:GaugeController deployed to: 0x0ff0b520be871338e96abf5bb2f1110b309f5699 -> balacne is 0
+[32m INFO[0m Deploying contract: src/VotingEscrow.sol:VotingEscrow
+[32m INFO[0m Contract src/VotingEscrow.sol:VotingEscrow deployed to: 0x042900c2ad322532ff876cfbac3024b03afec429 -> balacne is 0
+[32m INFO[0m Deploying contract: lib/forge-std/src/Base.sol:CommonBase
+[32m INFO[0m Contract lib/forge-std/src/Base.sol:CommonBase deployed to: 0x7109709ecfa91a80626ff3989d68f67f5b1dd12d -> balacne is 0
+[32m INFO[0m Deploying contract: src/test/nexus/LedgerInvariant.t.sol:RealGaugeSuite
+[32m INFO[0m Contract src/test/nexus/LedgerInvariant.t.sol:RealGaugeSuite deployed to: 0xe1a425f1ac34a8a441566f93c82dd730639c8510 -> balacne is 0
+[32m INFO[0m Deploying contract: lib/forge-std/src/Base.sol:CommonBase
+[32m INFO[0m Contract lib/forge-std/src/Base.sol:CommonBase deployed to: 0x4200000000000000000000000000000000000006 -> balacne is 0
+[32m INFO[0m Deployed all contracts
+
+[32m INFO[0m Contract lib/forge-std/src/Base.sol:CommonBase has no abi
+[32m INFO[0m Too many unknown function signature for "lib/forge-std/src/Base.sol:CommonBase", we are going to decompile this contract using EVMole
+[32m INFO[0m Contract lib/forge-std/src/Base.sol:CommonBase has no abi
+[32m INFO[0m Too many unknown function signature for "lib/forge-std/src/Base.sol:CommonBase", we are going to decompile this contract using EVMole
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 0, objectives: 0, executions: 0, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 5, objectives: 0, executions: 1, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 5, objectives: 0, executions: 1, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(1073751342)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 6, objectives: 0, executions: 2, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 6, objectives: 0, executions: 2, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(5021)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 7, objectives: 0, executions: 3, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 7, objectives: 0, executions: 3, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(0)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 8, objectives: 0, executions: 4, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 8, objectives: 0, executions: 4, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? true 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(0)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance{value: 1095216660480}(4286578687)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 9, objectives: 0, executions: 5, exec/sec: 0.000
+[32m INFO[0m ============= Coverage Summary =============
+[32m INFO[0m src/LendingLedger.sol:LendingLedger(0x451e007bb4c1df1250e05dd92b71e94a30ec484f): 13.90% Instruction Covered, 6.10% Branch Covered
+[32m INFO[0m src/test/nexus/LedgerInvariant.t.sol:LedgerHandler(0xe81d006190ef2e30255def29634add9aa51374f6): 39.53% Instruction Covered, 27.15% Branch Covered
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 9, objectives: 0, executions: 5, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(5021)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(21487345)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(0)
+[Sender] 0x68Dd4F5AC792eAaa5e36f4f4e0474E0625dc9024
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.claim(0, 57)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 10, objectives: 0, executions: 33, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 10, objectives: 0, executions: 33, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? true 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(5021)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(21487345)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2498592312)
+[Sender] 0x68Dd4F5AC792eAaa5e36f4f4e0474E0625dc9024
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.claim{value: 3.6339 ether}(18, 0)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 11, objectives: 0, executions: 39, exec/sec: 0.000
+[32m INFO[0m ============= Coverage Summary =============
+[32m INFO[0m src/LendingLedger.sol:LendingLedger(0x451e007bb4c1df1250e05dd92b71e94a30ec484f): 21.47% Instruction Covered, 9.76% Branch Covered
+[32m INFO[0m src/test/nexus/LedgerInvariant.t.sol:LedgerHandler(0xe81d006190ef2e30255def29634add9aa51374f6): 41.24% Instruction Covered, 28.23% Branch Covered
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 11, objectives: 0, executions: 39, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(0)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(16, 0, 0)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 12, objectives: 0, executions: 65, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 12, objectives: 0, executions: 65, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(5021)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(21487345)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(0)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(111, 57, 79228162514.2643 ether)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 13, objectives: 0, executions: 67, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 13, objectives: 0, executions: 67, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? true 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit{value: 4722.3664 ether}(0, 0, 0)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 14, objectives: 0, executions: 70, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 14, objectives: 0, executions: 70, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(292)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(99, 148, 7.2057 ether)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 15, objectives: 0, executions: 73, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 15, objectives: 0, executions: 73, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2164260672)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(103, 3, 139637976728144)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 16, objectives: 0, executions: 79, exec/sec: 0.000
+[32m INFO[0m ============= Coverage Summary =============
+[32m INFO[0m src/test/nexus/LedgerInvariant.t.sol:LedgerHandler(0xe81d006190ef2e30255def29634add9aa51374f6): 44.39% Instruction Covered, 33.33% Branch Covered
+[32m INFO[0m src/LendingLedger.sol:LendingLedger(0x451e007bb4c1df1250e05dd92b71e94a30ec484f): 33.82% Instruction Covered, 12.20% Branch Covered
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 16, objectives: 0, executions: 79, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(5021)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(21487345)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(0)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(0, 0, 319135156.5059 ether)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.withdraw(0, 1, 0)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 17, objectives: 0, executions: 97, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 17, objectives: 0, executions: 97, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? true 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(0)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(537001984)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(0, 0, 4098)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.withdraw{value: 2342.7364 ether}(98, 1, 0)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 18, objectives: 0, executions: 98, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 18, objectives: 0, executions: 98, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2354831845)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(0, 0, 0)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.withdraw(0, 0, 72243238406.1400 ether)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 19, objectives: 0, executions: 102, exec/sec: 0.000
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 19, objectives: 0, executions: 102, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2354831845)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(0, 0, 0)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.withdraw(16, 0, 0)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 20, objectives: 0, executions: 103, exec/sec: 0.000
+[32m INFO[0m ============= Coverage Summary =============
+[32m INFO[0m src/test/nexus/LedgerInvariant.t.sol:LedgerHandler(0xe81d006190ef2e30255def29634add9aa51374f6): 52.50% Instruction Covered, 40.05% Branch Covered
+[32m INFO[0m src/LendingLedger.sol:LendingLedger(0x451e007bb4c1df1250e05dd92b71e94a30ec484f): 43.46% Instruction Covered, 15.85% Branch Covered
+[32m INFO[0m [Stats #0] run time: 0h-0m-0s, clients: 1, corpus: 20, objectives: 0, executions: 103, exec/sec: 0.000
+[32m INFO[0m ============= New Corpus Item =============
+[32m INFO[0m Reverted? false 
+ Txn:
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(0)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2397)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(0, 0, 0)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2354831845)
+
+[32m INFO[0m ==========================================
+[32m INFO[0m [Testcase #0] run time: 0h-0m-0s, clients: 1, corpus: 21, objectives: 0, executions: 132, exec/sec: 0.000
+
+
+
+😊😊 Found vulnerabilities! 
+
+
+================ Description ================
+[Invariant]: Invariant "invariant_rewards_match_model" violated, Err(FromUtf8Error { bytes: [8, 195, 121, 160, 32, 29, 97, 99, 114, 101, 100, 105, 116, 97, 100, 111, 32, 100, 105, 115, 116, 105, 110, 116, 111, 32, 97, 108, 32, 109, 111, 100, 101, 108, 111], error: Utf8Error { valid_up_to: 1, error_len: Some(1) } })
+================ Trace ================
+[Sender] 0x35c9dfd76bf02107ff4f7128Bd69716612d31dDb
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2961178751)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(25600)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(16777215)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(130, 0, 0)
+   ├─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.deposit(1, 128, 9.1513 ether)
+   └─[1] 0xe81d006190Ef2E30255DEf29634ADd9AA51374F6.advance(2354831845)
+
+
+exit 0

@@ -1,0 +1,13 @@
+[profile.default]
+src = "contracts"
+test = "test-forge"
+out = "out-forge"
+cache_path = "cache-forge"
+libs = ["node_modules", "lib"]
+remappings = ["@openzeppelin/=node_modules/@openzeppelin/", "forge-std/=lib/forge-std/src/"]
+solc = "0.8.24"
+
+[invariant]
+runs = 64
+depth = 60
+fail_on_revert = false
