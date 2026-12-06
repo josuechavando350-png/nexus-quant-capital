@@ -1,0 +1,56 @@
+{
+ "slug": "2025-11-sukukfi",
+ "fuente": "https://code4rena.com/reports/2025-11-sukukfi",
+ "hallazgos": [
+  {
+   "id": "H-01",
+   "sev": "H",
+   "titulo": "withdraw/redeem no verifican que msg.sender sea el dueño o esté aprobado",
+   "clase": "permisos",
+   "archivos": [
+    "WERC7575Vault.sol"
+   ],
+   "funciones": [
+    "withdraw",
+    "redeem"
+   ]
+  },
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "unregisterVault se bloquea con polvo",
+   "clase": "bloqueo",
+   "archivos": [
+    "ShareTokenUpgradeable.sol"
+   ],
+   "funciones": [
+    "unregisterVault"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "Pasivos de redención con precio viejo cargan pérdidas a los demás",
+   "clase": "economia",
+   "archivos": [
+    "ERC7575VaultUpgradeable.sol"
+   ],
+   "funciones": [
+    "fulfillRedeem"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "fulfillRedeem corrompe el precio cuando lo reservado supera el saldo (max(0))",
+   "clase": "contabilidad",
+   "archivos": [
+    "ERC7575VaultUpgradeable.sol"
+   ],
+   "funciones": [
+    "fulfillRedeem",
+    "totalAssets"
+   ]
+  }
+ ]
+}

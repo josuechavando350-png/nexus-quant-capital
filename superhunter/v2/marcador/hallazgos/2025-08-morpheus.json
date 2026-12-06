@@ -1,0 +1,32 @@
+{
+ "slug": "2025-08-morpheus",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "H",
+   "titulo": "Manipulación por donación del reparto proporcional al rendimiento",
+   "clase": "economia",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "distributeRewards"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-02",
+   "sev": "M",
+   "titulo": "Redondeo de 1 wei del aToken provoca underflow y DoS",
+   "clase": "contabilidad",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "distributeRewards",
+    "withdrawYield"
+   ],
+   "poc": false
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "slug": "2026-04-monetrix",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "H",
+   "titulo": "Sándwich de injectYield en sUSDM sin vesting",
+   "clase": "economia",
+   "archivos": [
+    "sUSDM.sol"
+   ],
+   "funciones": [
+    "injectYield"
+   ],
+   "poc": true
+  }
+ ]
+}

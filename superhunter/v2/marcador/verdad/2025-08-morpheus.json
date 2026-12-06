@@ -1,0 +1,55 @@
+{
+ "slug": "2025-08-morpheus",
+ "fuente": "https://code4rena.com/reports/2025-08-morpheus",
+ "hallazgos": [
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "Un solo heartbeat para feeds con heartbeats distintos",
+   "clase": "oraculo",
+   "archivos": [
+    "ChainLinkDataConsumer.sol"
+   ],
+   "funciones": [
+    "getChainLinkDataFeedLatestAnswer"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "supply() registra el monto pedido y no el recibido (stETH) y distributeRewards se desborda",
+   "clase": "contabilidad",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "supply",
+    "distributeRewards"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "setAavePool no mueve aprobaciones",
+   "clase": "ajuste_en_vuelo",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "setAavePool"
+   ]
+  },
+  {
+   "id": "M-04",
+   "sev": "M",
+   "titulo": "Retorno temprano con recompensa cero bloquea el retiro de rendimiento",
+   "clase": "bloqueo",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "distributeRewards"
+   ]
+  }
+ ]
+}

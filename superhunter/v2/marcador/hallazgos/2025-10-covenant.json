@@ -1,0 +1,45 @@
+{
+ "slug": "2025-10-covenant",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "M",
+   "titulo": "Oráculo pull: operar con precio guardado y actualizar en la misma transacción",
+   "clase": "oraculo",
+   "archivos": [
+    "LatentSwapLEX.sol",
+    "PythOracle.sol"
+   ],
+   "funciones": [
+    "_updateOraclePrice"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-02",
+   "sev": "M",
+   "titulo": "resolvedVaults valúa con convertToAssets manipulable",
+   "clase": "oraculo",
+   "archivos": [
+    "CovenantCurator.sol"
+   ],
+   "funciones": [
+    "resolveOracle"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-03",
+   "sev": "M",
+   "titulo": "El interés sigue corriendo con el mercado pausado",
+   "clase": "economia",
+   "archivos": [
+    "LatentSwapLogic.sol"
+   ],
+   "funciones": [
+    "_calculateMarketState"
+   ],
+   "poc": false
+  }
+ ]
+}

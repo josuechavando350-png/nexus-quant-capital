@@ -1,0 +1,32 @@
+{
+ "slug": "2025-11-megapot",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "M",
+   "titulo": "emergencyRefundTickets usa el referralFee global y no el de la compra",
+   "clase": "ajuste_en_vuelo",
+   "archivos": [
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "emergencyRefundTickets",
+    "setReferralFee"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-02",
+   "sev": "L",
+   "titulo": "Polvo del reparto entre referidos",
+   "clase": "contabilidad",
+   "archivos": [
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "_payReferrersWinnings"
+   ],
+   "poc": false
+  }
+ ]
+}

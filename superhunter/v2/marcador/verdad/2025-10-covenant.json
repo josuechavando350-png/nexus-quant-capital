@@ -1,0 +1,30 @@
+{
+ "slug": "2025-10-covenant",
+ "fuente": "https://code4rena.com/reports/2025-10-covenant",
+ "hallazgos": [
+  {
+   "id": "L-02",
+   "sev": "L",
+   "titulo": "multicall se bloquea por el chequeo estricto de ETH",
+   "clase": "bloqueo",
+   "archivos": [
+    "Covenant.sol"
+   ],
+   "funciones": [
+    "multicall"
+   ]
+  },
+  {
+   "id": "L-05",
+   "sev": "L",
+   "titulo": "Las vistas previas aceptan precios de Pyth de hasta 15 minutos",
+   "clase": "oraculo",
+   "archivos": [
+    "PythOracle.sol"
+   ],
+   "funciones": [
+    "_previewFetchPriceStruct"
+   ]
+  }
+ ]
+}

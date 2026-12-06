@@ -1,0 +1,57 @@
+{
+ "slug": "2025-11-brix-money",
+ "fuente": "https://code4rena.com/reports/2025-11-brix-money",
+ "hallazgos": [
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "Usuarios restringidos hacen stake vía composer en otra cadena",
+   "clase": "permisos",
+   "archivos": [
+    "wiTryVaultComposer.sol"
+   ],
+   "funciones": [
+    "_depositAndSend",
+    "handleCompose"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "Unstake y fast redeem entre cadenas fallan con polvo (minAmountLD)",
+   "clase": "integracion",
+   "archivos": [
+    "UnstakeMessenger.sol",
+    "wiTryVaultComposer.sol"
+   ],
+   "funciones": [
+    "unstake",
+    "fastRedeem"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "Unstake entre cadenas fuerza el mismo destinatario",
+   "clase": "cadenas",
+   "archivos": [
+    "UnstakeMessenger.sol"
+   ],
+   "funciones": [
+    "unstake"
+   ]
+  },
+  {
+   "id": "L-03",
+   "sev": "L",
+   "titulo": "Se crean cooldowns a usuarios FULL_RESTRICTED vía composer",
+   "clase": "permisos",
+   "archivos": [
+    "StakediTryCrosschain.sol"
+   ],
+   "funciones": [
+    "cooldownSharesByComposer"
+   ]
+  }
+ ]
+}

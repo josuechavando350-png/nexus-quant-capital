@@ -1,0 +1,31 @@
+{
+ "slug": "2026-03-intuition",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "H",
+   "titulo": "validUntil/validAfter de AtomWallet no están firmados",
+   "clase": "firmas",
+   "archivos": [
+    "AtomWallet.sol"
+   ],
+   "funciones": [
+    "_validateSignature"
+   ],
+   "poc": true
+  },
+  {
+   "id": "N-02",
+   "sev": "L",
+   "titulo": "El router no tiene deadline del usuario",
+   "clase": "integracion",
+   "archivos": [
+    "TrustSwapAndBridgeRouter.sol"
+   ],
+   "funciones": [
+    "swapAndBridge"
+   ],
+   "poc": false
+  }
+ ]
+}

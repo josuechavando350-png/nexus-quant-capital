@@ -1,0 +1,32 @@
+{
+ "slug": "2025-11-brix-money",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "M",
+   "titulo": "En WHITELIST_ENABLED el minter acuña y quema a no listados",
+   "clase": "permisos",
+   "archivos": [
+    "iTry.sol"
+   ],
+   "funciones": [
+    "mint",
+    "burnFrom"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-02",
+   "sev": "M",
+   "titulo": "Los cooldowns del composer comparten el mapping con usuarios locales",
+   "clase": "permisos",
+   "archivos": [
+    "StakediTryCrosschain.sol"
+   ],
+   "funciones": [
+    "cooldownSharesByComposer"
+   ],
+   "poc": false
+  }
+ ]
+}
