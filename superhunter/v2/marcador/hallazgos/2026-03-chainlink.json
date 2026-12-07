@@ -1,0 +1,65 @@
+{
+  "slug": "2026-03-chainlink",
+  "hallazgos": [
+    {
+      "id": "N-01",
+      "sev": "L",
+      "titulo": "transmit() acepta reportes de Data Streams más viejos que el precio guardado y regresa el precio (sin chequeo de monotonía)",
+      "clase": "oraculo",
+      "archivos": ["PriceManager.sol"],
+      "funciones": ["transmit"],
+      "poc": true,
+      "poc_ruta": "test/nexus/Candidatos.t.sol",
+      "causa": "transmit solo valida observationsTimestamp >= block.timestamp - stalenessThreshold; no compara contra s_dataStreamsPrice[asset].timestamp antes de sobrescribir.",
+      "impacto": "Si dos ejecuciones del workflow llegan fuera de orden, un precio más viejo (dentro del umbral) pisa uno más nuevo y el timestamp retrocede; bids y órdenes CoW se valúan con el precio viejo. Acotado por el umbral de staleness y depende del forwarder/DON (roles de confianza)."
+    },
+    {
+      "id": "N-02",
+      "sev": "L",
+      "titulo": "Rotar un feed de Data Streams a otro activo borra el precio de un activo con subasta viva (el guard LiveAuction solo revisa el activo nuevo)",
+      "clase": "dueno",
+      "archivos": ["PriceManager.sol", "BaseAuction.sol"],
+      "funciones": ["_applyFeedInfoUpdates", "_onFeedInfoUpdate"],
+      "poc": true,
+      "poc_ruta": "test/nexus/Candidatos.t.sol",
+      "causa": "_onFeedInfoUpdate(asset) se llama solo para el activo destino; la rama de rotación limpia dataStreamsFeedId y s_dataStreamsPrice del previousAssetForFeedId sin revisar s_auctionStarts de ese activo.",
+      "impacto": "Una acción del ASSET_ADMIN cambia a mitad de subasta la fuente de precio del activo subastado (pasa al data feed, posiblemente más viejo o con otro heartbeat), contra la precondición documentada. Requiere rol de confianza (Timelock)."
+    },
+    {
+      "id": "N-03",
+      "sev": "L",
+      "titulo": "Si un activo de la subasta no está en la allowlist del FeeAggregator, cualquiera dona al FeeAggregator y performUpkeep revierte siempre (incluido el cierre de subastas vencidas)",
+      "clase": "bloqueo",
+      "archivos": ["BaseAuction.sol"],
+      "funciones": ["checkUpkeep", "performUpkeep"],
+      "poc": true,
+      "poc_ruta": "test/nexus/Candidatos.t.sol",
+      "causa": "checkUpkeep marca como elegible cualquier activo de s_allowlistedAssets con saldo suficiente en el FeeAggregator, pero performUpkeep llama transferForSwap con toda la lista en una sola llamada atómica, que revierte con AssetNotAllowlisted.",
+      "impacto": "Con la allowlist desincronizada, un tercero mantiene bloqueado todo el upkeep (inicios, cierres y envío de LINK a la reserva) hasta que el Timelock corrija. La doc declara la sincronización como validación off-chain del admin."
+    },
+    {
+      "id": "N-04",
+      "sev": "L",
+      "titulo": "checkUpkeep ignora el saldo que ya tiene la subasta y minAuctionSizeUsd está documentado en decimales del feed pero se usa con 18",
+      "clase": "especificacion",
+      "archivos": ["BaseAuction.sol"],
+      "funciones": ["checkUpkeep", "performUpkeep"],
+      "poc": true,
+      "poc_ruta": "test/nexus/Candidatos.t.sol",
+      "causa": "La spec dice que la elegibilidad usa el valor USD en FeeAggregator + subasta; el código solo lee balanceOf(feeAggregator). AssetParams.minAuctionSizeUsd dice 'USD feed decimals' pero se compara con valores escalados a 18.",
+      "impacto": "Saldos que quedan en la subasta no cuentan para arrancar; un admin que siga la NatSpec (8 decimales) deja el mínimo en ~1e-10 USD y desactiva la protección contra polvo."
+    },
+    {
+      "id": "N-05",
+      "sev": "L",
+      "titulo": "WorkflowRouter: un workflow o target que se queda sin selectores no se puede quitar (EmptyList)",
+      "clase": "bloqueo",
+      "archivos": ["WorkflowRouter.sol"],
+      "funciones": ["applyAllowlistedWorkflowsUpdates", "applyAllowlistedTargetsUpdates", "_applyAllowlistedSelectorsUpdates"],
+      "poc": true,
+      "poc_ruta": "test/nexus/Candidatos.t.sol",
+      "causa": "Al quitar un target se llama _applyAllowlistedSelectorsUpdates con la lista de selectores actuales; si está vacía revierte con EmptyList, y lo mismo al quitar el workflow.",
+      "impacto": "El workflowId queda en la allowlist hasta que el admin agregue un selector de relleno y lo vuelva a quitar. Solo admin, sin pérdida de fondos."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "slug": "2025-11-sukukfi",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "H",
+   "titulo": "totalAssets se va a 0 cuando lo reservado supera el saldo y se infla el precio",
+   "clase": "contabilidad",
+   "archivos": [
+    "ERC7575VaultUpgradeable.sol"
+   ],
+   "funciones": [
+    "totalAssets",
+    "fulfillRedeem"
+   ],
+   "poc": true
+  },
+  {
+   "id": "N-02",
+   "sev": "M",
+   "titulo": "batchTransfers no revisa KYC de los acreedores",
+   "clase": "permisos",
+   "archivos": [
+    "WERC7575ShareToken.sol"
+   ],
+   "funciones": [
+    "batchTransfers"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-03",
+   "sev": "L",
+   "titulo": "redeem con cero reclamable borra acciones sin quemarlas",
+   "clase": "contabilidad",
+   "archivos": [
+    "ERC7575VaultUpgradeable.sol"
+   ],
+   "funciones": [
+    "redeem"
+   ],
+   "poc": false
+  }
+ ]
+}

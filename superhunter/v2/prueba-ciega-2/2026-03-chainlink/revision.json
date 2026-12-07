@@ -1,0 +1,447 @@
+{
+ "AuctionBidder": {
+  "bid(address,uint256,struct Caller.Call[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "auctionCallback(address,address,uint256,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdraw(struct Common.AssetAmount[],address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setAuction(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setReceiver(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "emergencyPause()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "emergencyUnpause()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "grantRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "revokeRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "renounceRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "beginDefaultAdminTransfer(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "cancelDefaultAdminTransfer()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "acceptDefaultAdminTransfer()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "changeDefaultAdminDelay(uint48)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "rollbackDefaultAdminDelay()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ]
+ },
+ "GPV2CompatibleAuction": {
+  "invalidateOrders(bytes[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "performUpkeep(bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "bid(address,uint256,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMinBidUsdValue(uint88)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setAssetOut(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setAssetOutReceiver(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFeeAggregator(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "applyAssetParamsUpdates(struct BaseAuction.ApplyAssetParamsUpdate[],address[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "transmit(bytes[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "applyFeedInfoUpdates(struct PriceManager.ApplyFeedInfoUpdateParams[],address[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "emergencyWithdraw(address,struct Common.AssetAmount[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "emergencyWithdrawNative(address payable,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "emergencyPause()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "emergencyUnpause()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "grantRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "revokeRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "renounceRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "beginDefaultAdminTransfer(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "cancelDefaultAdminTransfer()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "acceptDefaultAdminTransfer()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "changeDefaultAdminDelay(uint48)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "rollbackDefaultAdminDelay()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ]
+ },
+ "WorkflowRouter": {
+  "onReport(bytes,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "applyAllowlistedWorkflowsUpdates(bytes32[],struct WorkflowRouter.AllowlistedWorkflow[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "applyAllowlistedTargetsUpdates(bytes32,address[],struct WorkflowRouter.TargetSelectors[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "applyAllowlistedSelectorsUpdates(bytes32,address,bytes4[],bytes4[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "emergencyPause()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "emergencyUnpause()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "grantRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "revokeRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "renounceRole(bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "beginDefaultAdminTransfer(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "cancelDefaultAdminTransfer()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "acceptDefaultAdminTransfer()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "changeDefaultAdminDelay(uint48)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ],
+  "rollbackDefaultAdminDelay()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "reentrada"
+  ]
+ }
+}

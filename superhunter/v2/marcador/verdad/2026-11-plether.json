@@ -1,0 +1,357 @@
+{
+ "slug": "2026-11-plether",
+ "fuente": "Plether Audit Competition Report (Immunefi, PDF en Google Drive 1xmNgA5B6c9RORq_tgUP4UIqnTeGhtlIy): 63 hallazgos únicos, 18 Critical, 10 High, 11 Medium, 24 Low",
+ "hallazgos": [
+  {
+   "id": "C-97591",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Junior NAV ignores open positions' signed vpiAccrued, letting a trader who is also an LP extract incumbent principal",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-97677",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Junior redemption funded in cash against an uncollected flat-short PnL pledge drains remaining junior LPs",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-97858",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Owner-driven pool-cash swings void and revive a pinned open order, turning it into a free option against LPs",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-97906",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Stale first post-commit Pyth tick at macro releases lets traders extract LP capital through delayed orders",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-98014",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Oracle rotation drops per-feed timestamp watermarks, letting a regressed signed basket trigger a victim's stop-loss",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-98035",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Open-time VPI rebate has no lifetime floor, so a depth collapse drains a remaining junior LP's principal",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-98172",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Coupon-drained Junior principal lets repeated deposits push share supply into the VIRTUAL\\_SHARES overflow band, freezing redemptions",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-98209",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "assignUnassignedAssets mints new Junior shares to a single receiver at the current mark while Junior is marked at zero",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-98854",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Commit screen ignores queued same-side increases, so an addMargin rescue turns a failing order into a free price option",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-98941",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Liquidation cleanup of a thin same-side position cancels a price-pinned open, turning it into a free option against LPs",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-99075",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Junior maintenance-fee accrual overflows a pumped Junior share supply and permanently blocks all LP epoch settlement",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-99136",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Trader-set executionWindowSeconds below keeper latency lets the owner fill pinned orders only on favourable moves",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-99280",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Queued increase in close admission lets a trader void its own committed close after the pinned price is published",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-99536",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "An account can let a queued open fill or void it after its pinned fill price becomes public",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-99589",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Committed but unexecuted opens add no LP liability, so a Junior LP redeems ahead of a known-profitable fill",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-99756",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Queued zero-value Senior head defers a fundable Junior exit into the frozen fee while a new Junior LP enters",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-99855",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Pending trading revenue is booked gross of trader payouts, letting Junior LPs withdraw the ownerless unassignedAssets reserve",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "C-100087",
+   "sev": "H",
+   "sev_plataforma": "Critical",
+   "titulo": "Partial close netted against a trader claim strips the residual to one atom above maintenance, liquidatable next block",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-97590",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Closing one leg of a zero-carry hedged pair latches degraded mode and freezes matured junior LP deposits",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-97592",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Permissionless retryPositionProtectionClose consumes the Latched state before the owner can amend unexecutable close limits",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-97628",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Junior deposits at near-zero principal inflate share supply until the deposit quote overflows and halts LP settlement",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-97760",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Stale pendingRecapitalizationAssets residual zeroes LP free assets and makes every settleLpEpoch revert",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-97844",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Repeated reconcile after a partial recapitalization overwrites the senior high- water mark and diverts Senior recovery to Junior",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-97881",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Frozen-window Senior exit strands fee principal on the seed floor and pins Junior withdrawals through the covenant",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-97903",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Unbounded close VPI charge at small positive pool depth empties healthy minority-side accounts",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-97968",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Owner recapitalization lands in the ownerless unassignedAssets bucket after Senior-gap-first reconciliation",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-98416",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Back-to-back override days freeze the oracle past fadMaxStaleness, blocking closes, liquidations and LP settlement",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "H-99735",
+   "sev": "H",
+   "sev_plataforma": "High",
+   "titulo": "Extra permissionless settlement pass over a value round trip shifts Junior principal to impaired Senior",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-97601",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Whole-UTC-day calendar overrides cannot cover partial-day Pyth closures, stalling exits and LP redemptions",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-97603",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Batch basket reuse checks every Pyth feed against the newest component time, reverting batches on ordinary payloads",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-97605",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Open admission counts an open winner's marked gain as pool backing, so one same-price close latches degraded mode",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-97649",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Self-liquidation lets a liquidatable trader skip the frozen-close spread and execution fee and keep the keeper share",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-97748",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Skew-reducing closes net the VPI rebate against the protocol execution fee instead of funding it from LP assets",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-97848",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Reversible mark-to-market loss truncates governance-quarantined unassignedAssets and routes their recovery to LP principal",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-98795",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Liquidation reserve ratchets up on opens and increases, trapping PnL pledge and causing early liquidations and misrouted funds",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-98994",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Collecting a losing trader's pledged loss at zero tranche principal reassigns quarantined unassignedAssets to surviving LP shares",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-99422",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Frozen-oracle liquidation applies the SHORT-adverse shift to the capped stored mark, liquidating solvent SHORTs at freeze start",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-99501",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Favorable mark at the first post-recapitalization LP settlement strands the recapitalization in unassignedAssets and leaves Senior impaired",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-99795",
+   "sev": "M",
+   "sev_plataforma": "Medium",
+   "titulo": "Withdrawing free settlement before a full close leaves its positive VPI charge uncollectible and waived",
+   "clase": "",
+   "archivos": [],
+   "funciones": []
+  }
+ ]
+}

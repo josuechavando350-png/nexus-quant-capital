@@ -1,0 +1,18 @@
+{
+ "slug": "2025-11-garden",
+ "fuente": "https://code4rena.com/reports/2025-11-garden",
+ "hallazgos": [
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "approve sin revisar el retorno en UDA (USDT)",
+   "clase": "integracion",
+   "archivos": [
+    "UDA.sol"
+   ],
+   "funciones": [
+    "initialize"
+   ]
+  }
+ ]
+}

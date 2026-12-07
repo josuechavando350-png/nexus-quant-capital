@@ -1,0 +1,137 @@
+{
+  "slug": "2025-10-hybra-finance",
+  "hallazgos": [
+    {
+      "id": "N-01",
+      "sev": "H",
+      "titulo": "gHYBR deposit mints shares after the deposit is already counted in totalAssets, diluting every depositor in favour of existing holders",
+      "clase": "contabilidad",
+      "archivos": ["GovernanceHYBR.sol"],
+      "funciones": ["deposit", "calculateShares"],
+      "poc": true,
+      "poc_ruta": "ve33/test/nexus/NexusPoC.t.sol::test_N01_gHYBR_depositMintsTooFewShares",
+      "causa": "deposit() first calls VotingEscrow.deposit_for(veTokenId, amount) (or creates the lock) and only then calls calculateShares(amount), which reads totalAssets() = locked amount that already includes `amount`. Shares = amount*supply/(assetsBefore+amount) instead of amount*supply/assetsBefore.",
+      "impacto": "Every deposit after the first (direct or through rHYBR redeem TO_GHYBR) loses amount/(assetsBefore+amount) of its value to existing holders. Two equal deposits: second depositor gets 0.5 shares per HYBR and can only withdraw 666 of 1000 HYBR (660 after fee). Direct, unconditional loss of user funds."
+    },
+    {
+      "id": "N-02",
+      "sev": "H",
+      "titulo": "GaugeCL._claimFees forwards the gauge's whole token0/token1 balance, so in any HYBR-paired CL pool all LP emissions are sent to the internal bribe and staked NFTs become unwithdrawable",
+      "clase": "contabilidad",
+      "archivos": ["GaugeCL.sol", "GaugeManager.sol"],
+      "funciones": ["claimFees", "_claimFees", "distributeFees", "withdraw", "getReward"],
+      "poc": true,
+      "poc_ruta": "ve33/test/nexus/NexusPoC.t.sol::test_N02_GaugeCL_claimFeesSweepsEmissions",
+      "causa": "_claimFees ignores the amounts returned by clPool.collectFees() and uses IERC20(token0/1).balanceOf(gauge). When token0 or token1 is HYBR (the gauge rewardToken) the undistributed emissions held by the gauge are treated as swap fees and notified to the internal bribe.",
+      "impacto": "Anyone (and the routine GaugeManager.distributeFees()) can move 100% of a HYBR-pool gauge's emissions to voters. LPs lose their rewards and withdraw() reverts because _getReward tries to pay rewards the gauge no longer holds: the staked LP NFTs are frozen until new emissions arrive, which can be swept again."
+    },
+    {
+      "id": "N-04",
+      "sev": "H",
+      "titulo": "GaugeCL uses checked subtraction on Uniswap-style wrapping rewardGrowthInside accumulators; positions staked with a wrapped snapshot are permanently bricked",
+      "clase": "bordes",
+      "archivos": ["GaugeCL.sol"],
+      "funciones": ["_earned", "earned", "withdraw", "getReward", "deposit"],
+      "poc": true,
+      "poc_ruta": "ve33/test/nexus/NexusPoC.t.sol::test_N04_GaugeCL_checkedGrowthInsideBricksPosition",
+      "causa": "CLPool (0.7.6) computes getRewardGrowthInside with intentional modular underflow (global - below - above, tick outside values initialised to 0). GaugeCL is 0.8.13 and does rewardPerTokenInsideX128 - rewardGrowthInside[tokenId] with checked math. If the snapshot taken at deposit is a wrapped (negative) value, as soon as real in-range growth exceeds it the subtraction underflows.",
+      "impacto": "Ordinary price history (lower tick crossed after rewards started, fresh upper tick while price above it) makes earned/getReward/withdraw revert forever for that tokenId: the LP NFT (principal) and its rewards are permanently locked in the gauge. Velodrome Slipstream's 0.7.6 gauge does this subtraction unchecked."
+    },
+    {
+      "id": "N-03",
+      "sev": "M",
+      "titulo": "GaugeCL.notifyRewardAmount adds pool.rollover() to rewardReserve but not to rewardRate, so rolled-over emissions are never streamed and are wiped by the next syncReward",
+      "clase": "contabilidad",
+      "archivos": ["GaugeCL.sol", "CLPool.sol"],
+      "funciones": ["notifyRewardAmount", "syncReward"],
+      "poc": true,
+      "poc_ruta": "ve33/test/nexus/NexusPoC.t.sol::test_N03_GaugeCL_rolloverNeverDistributed",
+      "causa": "New-period branch: rewardRate = rewardAmount / epochTimeRemaining while rewardReserve = rewardAmount + rollover. The rollover sits in the reserve past periodFinish and the next notify overwrites rewardReserve (syncReward), deleting it from accounting while the HYBR stays in the gauge.",
+      "impacto": "All emissions accrued while a CL pool had no staked liquidity in range (common for concentrated liquidity and at gauge start) are permanently stuck in the gauge; PoC: ~1.22M of 1.23M HYBR rolled over is unclaimable forever."
+    },
+    {
+      "id": "N-05",
+      "sev": "M",
+      "titulo": "Same-second VotingEscrow checkpoints create duplicate global points and totalSupplyAtT returns the first one; a lock created in the last second of the week (after a free checkpoint()) is excluded from supply but not from its own balance, letting it take ~100% of that week's rebase",
+      "clase": "bordes",
+      "archivos": ["VotingEscrow.sol", "VotingBalanceLogic.sol"],
+      "funciones": ["_checkpoint", "checkpoint", "create_lock", "totalSupplyAtT", "balanceOfNFTAt"],
+      "poc": true,
+      "poc_ruta": "ve33/test/nexus/NexusPoC.t.sol::test_N05_VE_sameSecondCheckpointsUnderstateSupply",
+      "causa": "_checkpoint always increments epoch and writes a new point_history entry even when point_history[epoch].ts == block.timestamp (Velodrome overwrites). getPastGlobalPointIndex returns the first exact-timestamp match found by binary search and has no 'latest point' shortcut, so totalSupplyAtT(t) can return a stale point from earlier in the same second.",
+      "impacto": "RewardsDistributor samples exactly weekEnd-1. Attacker calls checkpoint() a few times and then create_lock in that second: totalSupplyAtT ignores his lock, balanceOfNFTAt counts it. PoC: honest holder and attacker (equal locks) can each claim 100% of the week's rebase (200% promised); attacker steals the honest holders' share and the distributor becomes insolvent for that week. Also VotingEscrow.totalSupply()/getPastTotalSupply return wrong values (fuzz invariant poder_total)."
+    },
+    {
+      "id": "N-06",
+      "sev": "M",
+      "titulo": "DynamicSwapFeeModule allows fees up to 50% for launch anti-MEV protection, but CLFactory.getSwapFee discards any module fee above 10% and silently falls back to the 0.3% tier fee",
+      "clase": "especificacion",
+      "archivos": ["DynamicSwapFeeModule.sol", "CLFactory.sol"],
+      "funciones": ["getFee", "setCustomFee", "setFeeCap", "getSwapFee"],
+      "poc": true,
+      "poc_ruta": "ve33/test/nexus/NexusPoC.t.sol::test_N06_feeAbove10pctSilentlyFallsBackToTier",
+      "causa": "Module constants MAX_BASE_FEE = MAX_FEE_CAP = 500_000 ('launch anti-MEV protection') vs CLFactory.getSwapFee: `if (fee <= 100_000) return fee;` else tickSpacingToFee.",
+      "impacto": "A configured 30% launch fee is charged as 0.3%, and when the dynamic component pushes the total above 10% during volatility the fee collapses to the base tier exactly when it should be highest; LPs lose the intended protection/fee revenue. Requires the fee manager to use the documented >10% range (lower confidence: may be judged QA)."
+    },
+    {
+      "id": "L-01",
+      "sev": "L",
+      "titulo": "Voted veNFTs cannot be topped up during the no-voting window: deposit_for/increase_*/merge/lockPermanent poke() and revert 'DW', which blocks rHYBR TO_HYBR/TO_GHYBR redemptions, gHYBR deposits/compound and RewardsDistributor.claim every epoch start",
+      "clase": "bloqueo",
+      "archivos": ["VotingEscrow.sol", "VoterV3.sol", "RewardHYBR.sol", "GovernanceHYBR.sol"],
+      "funciones": ["deposit_for", "poke", "receivePenaltyReward", "_redeemToHYBR"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "VotingEscrow calls IVoter.poke() when voted[tokenId]; poke reverts while block.timestamp <= epochVoteStart.",
+      "impacto": "Temporary DoS (NO_VOTING_WINDOW each epoch) of reward claims that redeem to HYBR/gHYBR; workaround TO_VEHYBR."
+    },
+    {
+      "id": "L-02",
+      "sev": "L",
+      "titulo": "GaugeManager.createGauge for gaugeType 1 does not check the pool comes from the CL factory (check removed for code size)",
+      "clase": "permisos",
+      "archivos": ["GaugeManager.sol"],
+      "funciones": ["createGauge", "_createGauge"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "isPair = true for type 1 with no factory lookup; any contract exposing whitelisted token0/token1 gets a gauge.",
+      "impacto": "Fake gauges can capture voted emissions without liquidity (via claimFees sweep) or revert in notifyRewardAmount to grief distributeAll until governance kills them."
+    },
+    {
+      "id": "L-03",
+      "sev": "L",
+      "titulo": "gHYBR edge cases: last holder can never fully exit (multiSplit rejects a 0 remaining amount), withdrawals with fee rounding to 0 revert, and first depositor can inflate share price via permissionless VotingEscrow.deposit_for donation",
+      "clase": "bordes",
+      "archivos": ["GovernanceHYBR.sol"],
+      "funciones": ["withdraw", "deposit"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "multiSplit requires every weight > 0; no virtual shares / minimum deposit.",
+      "impacto": "Dust stuck for the last holder; small withdrawals impossible; theoretical inflation attack on a fresh gHYBR."
+    },
+    {
+      "id": "L-04",
+      "sev": "L",
+      "titulo": "merge/multiSplit (and gHYBR.withdraw) burn the source veNFT without settling its pending rebase and bribes; anyone can then push the orphaned rebase to address(0)",
+      "clase": "contabilidad",
+      "archivos": ["VotingEscrow.sol", "GovernanceHYBR.sol"],
+      "funciones": ["merge", "multiSplit", "withdraw"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "Burned tokenId keeps claimable rebase in RewardsDistributor (locked.end = 0 -> transfer to ownerOf = address(0)) and Bribe claims need isApprovedOrOwner.",
+      "impacto": "Users/gHYBR holders lose unclaimed rewards if they merge/split (or a gHYBR withdrawal happens) before claiming."
+    },
+    {
+      "id": "L-05",
+      "sev": "L",
+      "titulo": "GaugeCL has no emergencyWithdraw while withdraw() is gated by isNotEmergency, so emergency mode freezes all staked LP NFTs",
+      "clase": "bloqueo",
+      "archivos": ["GaugeCL.sol", "GaugeFactoryCL.sol"],
+      "funciones": ["withdraw", "activateEmergencyMode"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "GaugeV2 offers emergencyWithdraw; GaugeCL does not.",
+      "impacto": "Principal locked for as long as emergency mode is active."
+    }
+  ]
+}

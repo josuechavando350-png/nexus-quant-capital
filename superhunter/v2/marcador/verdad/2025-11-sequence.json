@@ -1,0 +1,18 @@
+{
+ "slug": "2025-11-sequence",
+ "fuente": "https://code4rena.com/reports/2025-11-sequence-transaction-rails",
+ "hallazgos": [
+  {
+   "id": "L-09",
+   "sev": "L",
+   "titulo": "Saldos sobrantes del router los toma otro llamador",
+   "clase": "permisos",
+   "archivos": [
+    "TrailsRouter.sol"
+   ],
+   "funciones": [
+    "execute"
+   ]
+  }
+ ]
+}

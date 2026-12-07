@@ -1,0 +1,111 @@
+{
+ "slug": "2026-08-firelight",
+ "fuente": "https://reports.immunefi.com/firelight-sep.2026-or-audit-competition (184 reportes sin deduplicar; agrupados por causa raíz a partir de los títulos, aproximado)",
+ "hallazgos": [
+  {
+   "id": "H-88254",
+   "sev": "H",
+   "titulo": "rescueWithdrawFromBlocklisted deja marcado como reclamado un periodo/bucket y congela retiros posteriores (~72 reportes)",
+   "clase": "bloqueo",
+   "archivos": [
+    "FirelightVault.sol"
+   ],
+   "funciones": [
+    "rescueWithdrawFromBlocklisted"
+   ]
+  },
+  {
+   "id": "H-88287",
+   "sev": "H",
+   "titulo": "Retiro en el segundo exacto de inicio de periodo reescribe el snapshot inclusivo de exposición (~70 reportes)",
+   "clase": "bordes",
+   "archivos": [
+    "FirelightVault.sol"
+   ],
+   "funciones": [
+    "withdraw",
+    "totalAssetsAt"
+   ]
+  },
+  {
+   "id": "H-88214",
+   "sev": "H",
+   "titulo": "Capacidad de cobertura calculada con snapshot de inicio de periodo que los pagos no reducen (~35 reportes)",
+   "clase": "contabilidad",
+   "archivos": [
+    "CoverOrderAllocator.sol"
+   ],
+   "funciones": [
+    "computeAvailableCapacity"
+   ]
+  },
+  {
+   "id": "H-88618",
+   "sev": "H",
+   "titulo": "La aprobación del assessment ejecuta un calendario de pérdidas de reemplazo no revisado",
+   "clase": "permisos",
+   "archivos": [
+    "IncidentManager.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "H-88525",
+   "sev": "H",
+   "titulo": "addPeriodConfiguration sin límite superior congela retiros",
+   "clase": "dueno",
+   "archivos": [
+    "FirelightVault.sol"
+   ],
+   "funciones": [
+    "addPeriodConfiguration"
+   ]
+  },
+  {
+   "id": "H-89281",
+   "sev": "H",
+   "titulo": "Cualquiera destruye el saldo de un staker con polvo de FXRP",
+   "clase": "permisos",
+   "archivos": [
+    "FirelightVault.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "M-88330",
+   "sev": "M",
+   "titulo": "Colapso del precio de la acción ERC-4626 tras un pago (totalAssets casi cero)",
+   "clase": "contabilidad",
+   "archivos": [
+    "FirelightVault.sol"
+   ],
+   "funciones": [
+    "deposit",
+    "mint"
+   ]
+  },
+  {
+   "id": "M-88366",
+   "sev": "M",
+   "titulo": "Firmas Safe de un assessment permiten agotamiento extra no autorizado",
+   "clase": "firmas",
+   "archivos": [
+    "IncidentManager.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "M-89834",
+   "sev": "M",
+   "titulo": "Griefing de commitAllocation y callbacks de CoverNFT",
+   "clase": "bloqueo",
+   "archivos": [
+    "CoverOrderAllocator.sol",
+    "CoverNFT.sol"
+   ],
+   "funciones": [
+    "commitAllocation"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "2025-07-lido-finance",
+  "hallazgos": [
+    {
+      "id": "N-01",
+      "sev": "M",
+      "titulo": "El upgrade a v2 deja de leer _isValidatorSlashed: validadores slasheados y reportados en v1 pagan dos veces la penalizacion inicial al reportarse su retiro",
+      "clase": "contabilidad",
+      "archivos": ["CSModule.sol"],
+      "funciones": ["submitWithdrawals", "finalizeUpgradeV2"],
+      "poc": true,
+      "poc_ruta": "test/nexus/PoC_V1SlashedDoublePenalty.t.sol",
+      "causa": "En CSM v1, submitInitialSlashing quemaba INITIAL_SLASHING_PENALTY (1 ETH) del bono y marcaba _isValidatorSlashed[pointer]; al reportar el retiro (submitWithdrawal(...,isSlashed)) v1 sumaba ese monto ya quemado al withdrawn amount para no cobrarlo dos veces. En v2 el mapa queda 'DEPRECATED' y submitWithdrawals ya no lo consulta: penaliza DEPOSIT_SIZE - amount completo. finalizeUpgradeV2 no migra ni compensa esos validadores.",
+      "impacto": "Todo validador slasheado y reportado antes del upgrade cuyo retiro se reporta despues (ventana de ~36 dias de withdrawable delay) pierde 1 ETH extra de bono por validador, quemado en favor de los holders de stETH. Perdida directa de fondos del operador bajo una condicion temporal plausible."
+    },
+    {
+      "id": "L-01",
+      "sev": "L",
+      "titulo": "pullFeeRewards no respeta la pausa de CSAccounting (claimRewards* si)",
+      "clase": "permisos",
+      "archivos": ["CSAccounting.sol"],
+      "funciones": ["pullFeeRewards"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "pullFeeRewards no tiene whenResumed mientras los claim* y deposit* si; cualquiera puede mover shares del distribuidor al bono de un NO durante una pausa de emergencia.",
+      "impacto": "Si la pausa se usa por un arbol de recompensas defectuoso, terceros pueden seguir consumiendo ese arbol y fijar las shares en bonos, lo que luego solo se corrige por gobernanza."
+    },
+    {
+      "id": "L-02",
+      "sev": "L",
+      "titulo": "processBadPerformanceProof es todo o nada: una llave ya retirada en el lote revierte toda la expulsion",
+      "clase": "bloqueo",
+      "archivos": ["CSStrikes.sol", "CSEjector.sol"],
+      "funciones": ["processBadPerformanceProof", "ejectBadPerformer"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "_ejectByStrikes llama ejectBadPerformer por cada llave y este revierte con AlreadyWithdrawn; no hay skip por llave.",
+      "impacto": "Un reporte multi-llave puede ser frustrado adelantando la prueba de retiro de una sola llave; el reportero pierde gas y debe rearmar la multiprueba."
+    }
+  ]
+}

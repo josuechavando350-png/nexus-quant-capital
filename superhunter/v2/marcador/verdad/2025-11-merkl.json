@@ -1,0 +1,42 @@
+{
+ "slug": "2025-11-merkl",
+ "fuente": "https://code4rena.com/reports/2025-11-merkl",
+ "hallazgos": [
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "Mínimo de recompensa por hora se valida sobre el bruto y no sobre el neto",
+   "clase": "especificacion",
+   "archivos": [
+    "DistributionCreator.sol"
+   ],
+   "funciones": [
+    "_createCampaign"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "Manejo incorrecto del callback onClaim en _claim (try/catch)",
+   "clase": "integracion",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "_claim"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "Overrides de campaña anclados a la original; el segundo override revierte",
+   "clase": "ajuste_en_vuelo",
+   "archivos": [
+    "DistributionCreator.sol"
+   ],
+   "funciones": [
+    "overrideCampaign"
+   ]
+  }
+ ]
+}

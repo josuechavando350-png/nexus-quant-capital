@@ -1,0 +1,31 @@
+{
+ "slug": "2025-11-merkl",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "M",
+   "titulo": "Front-run de createCampaign con creator arbitrario",
+   "clase": "adelanto",
+   "archivos": [
+    "DistributionCreator.sol"
+   ],
+   "funciones": [
+    "createCampaign"
+   ],
+   "poc": true
+  },
+  {
+   "id": "N-02",
+   "sev": "M",
+   "titulo": "Operadores pasan data arbitraria al receptor del claim",
+   "clase": "permisos",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "claim"
+   ],
+   "poc": false
+  }
+ ]
+}

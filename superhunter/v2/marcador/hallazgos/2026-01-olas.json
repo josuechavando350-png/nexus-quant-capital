@@ -1,0 +1,77 @@
+{
+  "slug": "2026-01-olas",
+  "hallazgos": [
+    {
+      "id": "N-01",
+      "sev": "H",
+      "titulo": "LiquidityManagerCore.checkPoolAndGetCenterPrice compares the TWAP with itself, so the spot-vs-TWAP guard never fires and BuyBackBurner V3 buyBack can be sandwiched for almost all of its funds",
+      "clase": "oraculo",
+      "archivos": ["autonolas-tokenomics/contracts/pol/LiquidityManagerCore.sol", "autonolas-tokenomics/contracts/utils/BuyBackBurner.sol", "autonolas-tokenomics/contracts/utils/BuyBackBurnerUniswap.sol", "autonolas-tokenomics/contracts/utils/BuyBackBurnerBalancer.sol"],
+      "funciones": ["checkPoolAndGetCenterPrice", "_buyOLAS", "buyBack(address,uint256,int24)", "_performSwap"],
+      "poc": true,
+      "poc_ruta": "autonolas-tokenomics/test/nexus/CheckPoolTwapBypass.t.sol",
+      "causa": "After the staticcall to getTwapFromOracle, `(twapPrice, centerSqrtPriceX96) = abi.decode(...)` overwrites centerSqrtPriceX96 (which held slot0's spot price) with the TWAP sqrt price, and instantPrice is then computed from that same TWAP value. instantPrice == twapPrice always, deviation == 0, the MAX_ALLOWED_DEVIATION (10%) check can never revert. (Also: with a 1-slot oracle, a same-block swap makes observe() revert and the function falls back to returning spot without any check.)",
+      "impacto": "BuyBackBurner.buyBack(secondToken, 0, feeTier) is permissionless, swaps the whole second-token balance with amountOutMinimum = 1, and relies only on checkPoolAndGetCenterPrice for price protection. Anyone can front-run (pump OLAS in the whitelisted V3/Slipstream pool), call buyBack, and back-run. PoC with the canonical Uniswap V3 Factory/NPM/SwapRouter02 bytecode: BBB spends 100,000 WETH, gets 10.7k OLAS instead of 90.6k, attacker nets +80,773 WETH in one block. Same broken guard also leaves LiquidityManager decreaseLiquidity/changeRanges (min amounts from manipulated slot0) without manipulation protection."
+    },
+    {
+      "id": "N-02",
+      "sev": "M",
+      "titulo": "BalancerPriceOracle averages over its whole lifetime (no window): after an organic price trend beyond maxSlippage, updatePrice() fails forever and validatePrice() is false forever, bricking the Balancer V2 buy back path",
+      "clase": "oraculo",
+      "archivos": ["autonolas-tokenomics/contracts/oracles/BalancerPriceOracle.sol", "autonolas-tokenomics/contracts/utils/BuyBackBurner.sol", "autonolas-tokenomics/contracts/pol/LiquidityManagerOptimism.sol"],
+      "funciones": ["updatePrice", "validatePrice", "_buyOLAS", "updateOraclePrice", "_checkTokensAndRemoveLiquidityV2"],
+      "poc": true,
+      "poc_ruta": "autonolas-tokenomics/test/nexus/BalancerOracleStuck.t.sol",
+      "causa": "cumulativePrice accumulates since deployment and averagePrice = (cum + p*e) / (cum/avg + e), so the weight of history grows without bound; the new average barely moves while the update is rejected whenever currentPrice is more than maxSlippage away from it. Rejected updates do not advance anything (and when called directly, updatePrice even persists the cumulativePrice increment while returning false, making it stickier).",
+      "impacto": "PoC (vault replaced by a view-only getPoolTokens stub): 180 days flat, then an organic +0.5%/day trend for 60 days -> 40 updates fail, average stays at 10,054 vs spot 13,488 OLAS/WETH; one more year of flat prices still fails every update; buyBack(secondToken, amount) reverts 'Before swap slippage limit is breached' permanently. Balancer-based buy backs (Gnosis/Base deployments) and LiquidityManagerOptimism V2->V3 migration via the same oracle are blocked until the DAO deploys and wires a new oracle."
+    },
+    {
+      "id": "N-03",
+      "sev": "L",
+      "titulo": "GuardCM Wormhole verifier only accepts WormholeRelayer selectors, not the in-scope WormholeRelayerTimelock.sendPayloadToEvm(uint16,address,bytes,uint256,uint256,address)",
+      "clase": "cadenas",
+      "archivos": ["autonolas-governance/contracts/multisigs/bridge_verifier/ProcessBridgedDataWormhole.sol", "autonolas-governance/contracts/bridges/WormholeRelayerTimelock.sol", "autonolas-governance/contracts/multisigs/GuardCM.sol"],
+      "funciones": ["processBridgeData", "_verifySchedule", "sendPayloadToEvm"],
+      "poc": true,
+      "poc_ruta": "autonolas-governance/test/nexus/GuardCMWormholeRelayerTimelock.t.sol",
+      "causa": "SEND_MESSAGE/SEND_MESSAGE_REFUND are the 5/7-arg WormholeRelayer signatures; WormholeRelayerTimelock has a 6-arg signature. After proposal_09 switches the Celo WormholeMessenger source governor to WormholeRelayerTimelock, every CM schedule through it reverts WrongSelector; whitelisting it as a plain target instead skips all L2 payload verification.",
+      "impacto": "Community multisig loses guarded Celo operations (or the guard is bypassed if misconfigured). Downgraded to L: the guard is modular and the DAO can deploy a new verifier; WormholeRelayerTimelock is not deployed yet."
+    },
+    {
+      "id": "N-04",
+      "sev": "L",
+      "titulo": "UniswapPriceOracle.validatePrice 'TWAP' always equals spot (cumulative terms cancel); only same-block manipulation is rejected",
+      "clase": "oraculo",
+      "archivos": ["autonolas-tokenomics/contracts/oracles/UniswapPriceOracle.sol"],
+      "funciones": ["validatePrice"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "timeWeightedAverage = (cumulativePriceLast + tradePrice*elapsed - cumulativePriceLast)/elapsed = tradePrice; deviation is always 0. Protection only comes from returning false when block.timestamp == blockTimestampLast.",
+      "impacto": "BBB V2 buyBack and LiquidityManagerETH V2 liquidity removal are protected only against same-block manipulation; multi-block manipulation (consecutive-block MEV) is not detected."
+    },
+    {
+      "id": "N-05",
+      "sev": "L",
+      "titulo": "StakingBase._withdraw caches `balance` across external native transfers to arbitrary receivers",
+      "clase": "reentrada",
+      "archivos": ["autonolas-registries/contracts/staking/StakingBase.sol"],
+      "funciones": ["_withdraw", "_claim", "_unstake"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "updatedBalance is read once, receivers (operators in Proportional mode, or custom-distributor receivers) are paid via call in a loop, and balance is written at the end; a receiver re-entering receive()/claim() makes its balance update get overwritten.",
+      "impacto": "Accounting desync of `balance` in native-token staking (no direct theft found; can make the last withdrawals underflow-revert)."
+    },
+    {
+      "id": "N-06",
+      "sev": "L",
+      "titulo": "PolySafeCreatorWithRecoveryModule.create can be griefed by replaying the agent's public createSig directly on the PolySafe factory",
+      "clase": "adelanto",
+      "archivos": ["autonolas-registries/contracts/multisigs/PolySafeCreatorWithRecoveryModule.sol"],
+      "funciones": ["create"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "The proxy address depends only on the signer; anyone can front-run factory.createProxy with the same signature, after which create() always reverts MultisigAlreadyExists for that owner.",
+      "impacto": "Service deployment with that agent key on Polygon is permanently blocked (new key/registration needed)."
+    }
+  ]
+}

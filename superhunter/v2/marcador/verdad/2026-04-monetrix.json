@@ -1,0 +1,19 @@
+{
+ "slug": "2026-04-monetrix",
+ "fuente": "https://code4rena.com/reports/2026-04-monetrix",
+ "hallazgos": [
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "Pasivos de préstamo de PM omitidos del respaldo",
+   "clase": "integracion",
+   "archivos": [
+    "PrecompileReader.sol"
+   ],
+   "funciones": [
+    "suppliedBalance",
+    "_readL1Backing"
+   ]
+  }
+ ]
+}

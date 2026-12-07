@@ -1,0 +1,18 @@
+{
+  "slug": "2026-05-morpho-midnight",
+  "hallazgos": [
+    {
+      "id": "N-01",
+      "sev": "L",
+      "sev_plataforma": "Low",
+      "titulo": "Con el oraculo del colateral liquidado en 0, liquidate por seizedAssets embarga todo ese colateral sin pagar nada (repaidUnits redondea a 0)",
+      "clase": "oraculo",
+      "archivos": ["Midnight.sol"],
+      "funciones": ["liquidate"],
+      "poc": true,
+      "poc_ruta": "test/nexus/ZeroPriceSeize.t.sol",
+      "causa": "En liquidate, con seizedAssets > 0 se calcula repaidUnits = seizedAssets.mulDivUp(price, 1e36).mulDivUp(WAD, lif); si price == 0 ambos mulDivUp dan 0, y como 0 <= maxRepaid el chequeo RCF pasa. LIVENESS solo documenta que la via repaidUnits revierte con precio 0 (division entre 0); la via seizedAssets no revierte.",
+      "impacto": "Si un oraculo de colateral devuelve 0 (falla o mala configuracion), cualquiera puede embargar gratis el colateral de ese indice de todos los prestatarios liquidables, y la deuda restante se realiza como deuda incobrable para los prestamistas (en la PoC el lossFactor queda en el maximo y el mercado queda inservible para take). Depende de que falle un oraculo, que es parametro de mercado de confianza; mismo comportamiento que Morpho Blue."
+    }
+  ]
+}

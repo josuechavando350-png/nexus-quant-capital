@@ -1,0 +1,1740 @@
+{
+ "SimpleBondingCurve": {
+  "init(bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "initializeCurve(address,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setReserves(address,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setVirtualReserves(uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "buy(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "sell(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "Distributor": {
+  "initialize(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "skimExcessRewards(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "endRewards(contract IGTELaunchpadV2Pair)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "createRewardsPair(address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "addRewards(address,address,uint128,uint128)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "increaseStake(address,address,uint96)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "decreaseStake(address,address,uint96)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "claimRewards(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "grantRoles(address,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "revokeRoles(address,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceRoles(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "transferOwnership(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceOwnership()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "requestOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "cancelOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "completeOwnershipHandover(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "LaunchToken": {
+  "unlock()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "mint(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "approve(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "cadenas",
+   "docs"
+  ],
+  "transfer(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "transferFrom(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "cadenas",
+   "docs"
+  ]
+ },
+ "Launchpad": {
+  "initialize(address,address,address,address,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "launch(string,string,string)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "buy(struct ILaunchpad.BuyData)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "sell(address,address,address,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updateBondingCurve(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updateQuoteAsset(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updateInitCodeHash(bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "pullFees()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updateLaunchFee(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updateLaunchpadLPVault(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "increaseStake(address,uint96)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "decreaseStake(address,uint96)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "endRewards()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "transferOwnership(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceOwnership()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "requestOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "cancelOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "completeOwnershipHandover(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "LaunchpadLPVault": {
+  "initialize(address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "fallback()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "transferOwnership(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "acceptOwnership()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceOwnership()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "GTELaunchpadV2Pair": {
+  "initialize(address,address,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "endRewardsAccrual()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "mint(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "burn(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "swap(uint256,uint256,address,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "skim(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "sync()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "approve(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "cadenas",
+   "docs"
+  ],
+  "transfer(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "transferFrom(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "cadenas",
+   "docs"
+  ]
+ },
+ "GTELaunchpadV2PairFactory": {
+  "createPair(address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFeeTo(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFeeToSetter(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "GTL": {
+  "initialize(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "queueWithdrawal(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelWithdrawal(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "processWithdrawals(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "grantAdminRole(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "revokeAdminRole(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "approveOperator(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "disapproveOperator(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "addSubaccount(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "removeSubaccount(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "grantRoles(address,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "revokeRoles(address,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceRoles(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "transferOwnership(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceOwnership()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "requestOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "cancelOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "completeOwnershipHandover(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "deposit(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "mint(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdraw(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "redeem(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "approve(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "cadenas",
+   "docs"
+  ],
+  "transfer(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "transferFrom(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "cadenas",
+   "docs"
+  ]
+ },
+ "PerpManager": {
+  "deposit(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdraw(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "depositTo(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "depositFromSpot(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdrawToSpot(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "addMargin(address,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "removeMargin(address,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setPositionLeverage(bytes32,address,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "placeOrder(address,struct PlaceOrderArgs)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "postLimitOrderBackstop(address,struct PlaceOrderArgs)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "amendLimitOrder(address,struct AmendLimitOrderArgs)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelLimitOrders(bytes32,address,uint256,uint256[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "amendLimitOrderBackstop(address,struct AmendLimitOrderArgs)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelLimitOrdersBackstop(bytes32,address,uint256,uint256[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelConditionalOrders(address,uint256[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "approveOperator(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "disapproveOperator(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "liquidate(bytes32,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "backstopLiquidate(bytes32,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "deleverage(bytes32,struct DeleveragePair[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "delistClose(bytes32,struct Account[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "initialize(address,uint16[],uint16[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "createMarket(bytes32,struct MarketParams)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMarkPrice(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "settleFunding(bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFeeTiers(address[],enum FeeTier[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setLiquidatorPoints(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "grantAdmin(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "revokeAdmin(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "insuranceFundDeposit(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "insuranceFundWithdraw(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "placeTwapOrder(address,struct PlaceOrderArgs,struct SignData)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "placeTPSLOrder(address,struct PlaceOrderArgs,struct Condition,struct SignData)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setTakerFeeRates(uint16[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMakerFeeRates(uint16[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "activateProtocol()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "deactivateProtocol()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "activateMarket(bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "deactivateMarket(bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "delistMarket(bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "relistMarket(bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "enableCrossMargin(bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "disableCrossMargin(bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMaxLeverage(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMinMarginRatio(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setLiquidationFeeRate(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setDivergenceCap(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setReduceOnlyCap(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setPartialLiquidationThreshold(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setPartialLiquidationRate(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFundingInterval(bytes32,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setResetIterations(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFundingClamps(bytes32,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setInterestRate(bytes32,int256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMaxNumOrders(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMaxLimitsPerTx(bytes32,uint8)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMinLimitOrderAmountInBase(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setTickSize(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMarketSettings(bytes32,struct MarketSettings)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFundingRateSettings(bytes32,struct FundingRateSettings)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setBookSettings(bytes32,struct BookSettings)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "grantRoles(address,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "revokeRoles(address,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceRoles(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "transferOwnership(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceOwnership()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "requestOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "cancelOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "completeOwnershipHandover(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "LiquidatorPanel": {
+  "liquidate(bytes32,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "backstopLiquidate(bytes32,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "deleverage(bytes32,struct DeleveragePair[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "delistClose(bytes32,struct Account[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "grantRoles(address,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "revokeRoles(address,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceRoles(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "transferOwnership(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "renounceOwnership()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "requestOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "cancelOwnershipHandover()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "completeOwnershipHandover(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ }
+}

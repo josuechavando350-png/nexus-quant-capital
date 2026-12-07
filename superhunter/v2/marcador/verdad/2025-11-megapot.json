@@ -1,0 +1,142 @@
+{
+ "slug": "2025-11-megapot",
+ "fuente": "https://code4rena.com/reports/2025-11-megapot",
+ "hallazgos": [
+  {
+   "id": "H-01",
+   "sev": "H",
+   "titulo": "Llamada arbitraria en _bridgeFunds permite robar NFTs",
+   "clase": "permisos",
+   "archivos": [
+    "JackpotBridgeManager.sol"
+   ],
+   "funciones": [
+    "_bridgeFunds"
+   ]
+  },
+  {
+   "id": "H-02",
+   "sev": "H",
+   "titulo": "_countSubsetMatches excede el gas",
+   "clase": "gas",
+   "archivos": [
+    "TicketComboTracker.sol"
+   ],
+   "funciones": [
+    "_countSubsetMatches"
+   ]
+  },
+  {
+   "id": "H-03",
+   "sev": "H",
+   "titulo": "El tope del pool de LP se rebasa en el settlement",
+   "clase": "contabilidad",
+   "archivos": [
+    "JackpotLPManager.sol",
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "processDrawingSettlement"
+   ]
+  },
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "El dueño cambia variables globales a mitad del sorteo",
+   "clase": "ajuste_en_vuelo",
+   "archivos": [
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "setReferralFee",
+    "setPayoutCalculator",
+    "setEntropy"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "BridgeManager usa el precio global del boleto y no el del sorteo",
+   "clase": "contabilidad",
+   "archivos": [
+    "JackpotBridgeManager.sol"
+   ],
+   "funciones": [
+    "buyTickets"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "Depositar liquidez bloquea setLPPoolCap",
+   "clase": "bloqueo",
+   "archivos": [
+    "JackpotLPManager.sol",
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "setLPPoolCap"
+   ]
+  },
+  {
+   "id": "M-04",
+   "sev": "M",
+   "titulo": "lpEarnings en modo emergencia quedan atorados",
+   "clase": "bloqueo",
+   "archivos": [
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "claimWinnings"
+   ]
+  },
+  {
+   "id": "M-05",
+   "sev": "M",
+   "titulo": "Bolas normales y bonus salen de la misma semilla",
+   "clase": "azar",
+   "archivos": [
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "scaledEntropyCallback"
+   ]
+  },
+  {
+   "id": "M-06",
+   "sev": "M",
+   "titulo": "Cambio de proveedor de entropía permite fijar el resultado",
+   "clase": "ajuste_en_vuelo",
+   "archivos": [
+    "ScaledEntropyProvider.sol"
+   ],
+   "funciones": [
+    "setEntropyProvider"
+   ]
+  },
+  {
+   "id": "M-07",
+   "sev": "M",
+   "titulo": "Cambio de proveedor de entropía a mitad del sorteo bloquea el protocolo",
+   "clase": "ajuste_en_vuelo",
+   "archivos": [
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "setEntropy"
+   ]
+  },
+  {
+   "id": "M-08",
+   "sev": "M",
+   "titulo": "Cambio de calculadora de pagos a mitad del sorteo pierde premios",
+   "clase": "ajuste_en_vuelo",
+   "archivos": [
+    "Jackpot.sol"
+   ],
+   "funciones": [
+    "setPayoutCalculator"
+   ]
+  }
+ ]
+}

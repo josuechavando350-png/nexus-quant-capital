@@ -1,0 +1,18 @@
+{
+ "chainlink": "AggregatorV3Interface|latestRoundData|AggregatorV2V3|priceFeed|SequencerUptime",
+ "pyth": "IPyth|PythStructs|getPriceUnsafe|getPriceNoOlderThan|updatePriceFeeds|PythOracle",
+ "layerzero": "ILayerZeroEndpoint|OApp|OFT|lzReceive|lzCompose|_lzSend|SendParam|MessagingFee|OFTComposeMsgCodec",
+ "aave": "IPool\\b|IPoolAddressesProvider|aToken|IAToken|supply\\(|getReserveData|IAaveOracle",
+ "steth-lido": "stETH|IStETH|wstETH|IWstETH|Lido|submit\\(|getPooledEthByShares",
+ "erc4626": "ERC4626|IERC4626|convertToAssets|convertToShares|previewDeposit|previewRedeem|totalAssets",
+ "uniswap": "IUniswapV2|IUniswapV3|ISwapRouter|slot0|IQuoter|IPoolManager|PoolKey|sqrtPriceX96",
+ "permit": "permit\\(|IERC20Permit|Permit2|ISignatureTransfer|IAllowanceTransfer|DOMAIN_SEPARATOR",
+ "tokens-raros": "IERC20|SafeERC20|transferFrom|\\.approve\\(",
+ "cadenas-cruzadas": "bridge|Bridge|crossChain|CrossChain|chainId|block\\.chainid|relay|Relay|messenger|Messenger|CCIP|IRouterClient",
+ "hypercore": "0x0000000000000000000000000000000000000800|CoreWriter|HyperCore|L1Read|spotBalance|perpPosition|hyperliquid|Hyperliquid",
+ "nft-callbacks": "ERC721|IERC721|safeTransferFrom|onERC721Received|ERC1155|onERC1155Received|_safeMint",
+ "firmas": "ecrecover|ECDSA|EIP712|_hashTypedDataV4|SignatureChecker|isValidSignature|validUntil|validAfter|nonce",
+ "proxies": "Initializable|initializer|UUPSUpgradeable|_authorizeUpgrade|TransparentUpgradeableProxy|upgradeTo|reinitializer",
+ "azar": "VRF|requestRandomWords|fulfillRandomWords|IEntropy|entropy|randomness|prevrandao|blockhash",
+ "try-catch": "try |catch"
+}

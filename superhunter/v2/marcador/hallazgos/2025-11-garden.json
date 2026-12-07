@@ -1,0 +1,45 @@
+{
+ "slug": "2025-11-garden",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "H",
+   "titulo": "UDA usa approve y con USDT los fondos se atoran",
+   "clase": "integracion",
+   "archivos": [
+    "UDA.sol"
+   ],
+   "funciones": [
+    "initialize"
+   ],
+   "poc": true
+  },
+  {
+   "id": "N-02",
+   "sev": "M",
+   "titulo": "NativeHTLC usa .transfer con 2300 de gas",
+   "clase": "integracion",
+   "archivos": [
+    "NativeHTLC.sol"
+   ],
+   "funciones": [
+    "redeem",
+    "refund"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-03",
+   "sev": "M",
+   "titulo": "implNativeUDA sin configurar",
+   "clase": "inicializacion",
+   "archivos": [
+    "UDAFactory.sol"
+   ],
+   "funciones": [
+    "createNativeSwapAddress"
+   ],
+   "poc": false
+  }
+ ]
+}

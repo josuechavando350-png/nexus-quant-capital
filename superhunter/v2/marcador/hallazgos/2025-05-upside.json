@@ -1,0 +1,44 @@
+{
+ "slug": "2025-05-upside",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "M",
+   "titulo": "El temporizador de withdrawLiquidity nunca se reinicia",
+   "clase": "bloqueo",
+   "archivos": [
+    "UpsideProtocol.sol"
+   ],
+   "funciones": [
+    "withdrawLiquidity"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-02",
+   "sev": "L",
+   "titulo": "La comisión redondea a 0 en compras chicas",
+   "clase": "contabilidad",
+   "archivos": [
+    "UpsideProtocol.sol"
+   ],
+   "funciones": [
+    "swap"
+   ],
+   "poc": false
+  },
+  {
+   "id": "N-03",
+   "sev": "L",
+   "titulo": "Squatting de URL en tokenize",
+   "clase": "adelanto",
+   "archivos": [
+    "UpsideProtocol.sol"
+   ],
+   "funciones": [
+    "tokenize"
+   ],
+   "poc": false
+  }
+ ]
+}

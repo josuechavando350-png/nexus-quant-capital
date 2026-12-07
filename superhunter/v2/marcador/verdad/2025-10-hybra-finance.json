@@ -1,0 +1,126 @@
+{
+ "slug": "2025-10-hybra-finance",
+ "fuente": "https://code4rena.com/reports/2025-10-hybra-finance",
+ "hallazgos": [
+  {
+   "id": "H-01",
+   "sev": "H",
+   "titulo": "Depósito antes de calcular shares (menos shares)",
+   "clase": "contabilidad",
+   "archivos": [
+    "GovernanceHYBR.sol"
+   ],
+   "funciones": [
+    "deposit"
+   ]
+  },
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "CLFactory ignora fees dinámicas > 10%",
+   "clase": "integracion",
+   "archivos": [
+    "CLFactory.sol"
+   ],
+   "funciones": [
+    "getSwapFee"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "emergencyWithdraw pierde recompensas acumuladas",
+   "clase": "contabilidad",
+   "archivos": [
+    "GaugeV2.sol"
+   ],
+   "funciones": [
+    "emergencyWithdraw"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "Ataque del primer depositante (0 shares)",
+   "clase": "contabilidad",
+   "archivos": [
+    "GovernanceHYBR.sol"
+   ],
+   "funciones": [
+    "deposit"
+   ]
+  },
+  {
+   "id": "M-04",
+   "sev": "M",
+   "titulo": "Voto de polvo impide poke()",
+   "clase": "bloqueo",
+   "archivos": [
+    "VoterV3.sol"
+   ],
+   "funciones": [
+    "poke"
+   ]
+  },
+  {
+   "id": "M-05",
+   "sev": "M",
+   "titulo": "Rollover perdido por rewardRate mal calculado",
+   "clase": "contabilidad",
+   "archivos": [
+    "GaugeCL.sol"
+   ],
+   "funciones": [
+    "notifyRewardAmount"
+   ]
+  },
+  {
+   "id": "M-06",
+   "sev": "M",
+   "titulo": "ClaimFees roba recompensas de staking",
+   "clase": "contabilidad",
+   "archivos": [
+    "GaugeCL.sol"
+   ],
+   "funciones": [
+    "_claimFees"
+   ]
+  },
+  {
+   "id": "M-07",
+   "sev": "M",
+   "titulo": "claimRewards de GovernanceHYBR siempre revierte",
+   "clase": "bloqueo",
+   "archivos": [
+    "GovernanceHYBR.sol"
+   ],
+   "funciones": [
+    "claimRewards"
+   ]
+  },
+  {
+   "id": "M-08",
+   "sev": "M",
+   "titulo": "Poder de voto incorrecto con dos checkpoints en la misma transacción",
+   "clase": "bordes",
+   "archivos": [
+    "VotingEscrow.sol"
+   ],
+   "funciones": [
+    "_checkpoint"
+   ]
+  },
+  {
+   "id": "M-09",
+   "sev": "M",
+   "titulo": "Gauge CL acepta pools no verificados",
+   "clase": "permisos",
+   "archivos": [
+    "GaugeManager.sol"
+   ],
+   "funciones": [
+    "_createGauge"
+   ]
+  }
+ ]
+}

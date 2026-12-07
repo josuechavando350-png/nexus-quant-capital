@@ -1,0 +1,43 @@
+{
+ "slug": "2026-03-intuition",
+ "fuente": "https://code4rena.com/reports/2026-03-intuition",
+ "hallazgos": [
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "validUntil/validAfter no van dentro del hash firmado",
+   "clase": "firmas",
+   "archivos": [
+    "AtomWallet.sol"
+   ],
+   "funciones": [
+    "_validateSignature"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "Checkpoint en el borde de época califica para la época anterior",
+   "clase": "bordes",
+   "archivos": [
+    "TrustBonding.sol",
+    "VotingEscrow.sol"
+   ],
+   "funciones": [
+    "_userEligibleRewardsForEpoch"
+   ]
+  },
+  {
+   "id": "L-02",
+   "sev": "L",
+   "titulo": "block.timestamp como deadline en TrustSwapAndBridgeRouter",
+   "clase": "integracion",
+   "archivos": [
+    "TrustSwapAndBridgeRouter.sol"
+   ],
+   "funciones": [
+    "swapAndBridge"
+   ]
+  }
+ ]
+}

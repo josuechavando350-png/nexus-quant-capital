@@ -1,0 +1,30 @@
+{
+ "slug": "2025-05-upside",
+ "fuente": "https://code4rena.com/reports/2025-05-upside",
+ "hallazgos": [
+  {
+   "id": "L-01",
+   "sev": "L",
+   "titulo": "Front-running de tokenize",
+   "clase": "adelanto",
+   "archivos": [
+    "UpsideProtocol.sol"
+   ],
+   "funciones": [
+    "tokenize"
+   ]
+  },
+  {
+   "id": "L-03",
+   "sev": "L",
+   "titulo": "Se evita la comisión con montos pequeños",
+   "clase": "contabilidad",
+   "archivos": [
+    "UpsideProtocol.sol"
+   ],
+   "funciones": [
+    "swap"
+   ]
+  }
+ ]
+}
