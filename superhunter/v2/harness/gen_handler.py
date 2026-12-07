@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera un handler de invariantes para un contrato, a partir de su ABI y del AST.
 
-  gen_handler.py <proyecto> <Contrato> [--salida test/nexus] [--monto-max 1e24]
+  gen_handler.py <proyecto> <Contrato> [--salida test/nexus] [--monto-max 1e24] [--sin-dueno]
 
 Por cada función que cambia estado crea una acción h_<nombre>(semillas...) que:
   - la llama como el DUEÑO si es de dueño o rol, o como usuario/saboteador/atacante si es pública;
@@ -48,7 +48,7 @@ def arg_solidity(tipo, k, monto_max):
     return None
 
 
-def generar(proyecto, contrato, salida="test/nexus", monto_max="1e24"):
+def generar(proyecto, contrato, salida="test/nexus", monto_max="1e24", sin_dueno=False):
     proyecto = Path(proyecto)
     arts = list(proyecto.glob(f"out/**/{contrato}.json"))
     if not arts:
@@ -75,7 +75,7 @@ def generar(proyecto, contrato, salida="test/nexus", monto_max="1e24"):
         nombre = item["name"]
         tipos = [i["type"] for i in item.get("inputs", [])]
         firma = f"{nombre}({','.join(tipos)})"
-        if nombre in restringidas and nombre not in admin:
+        if (nombre in restringidas and nombre not in admin) or (sin_dueno and nombre in admin):
             omitidas.append(firma)
             continue
         args = [arg_solidity(t, k, monto_max) for k, t in enumerate(tipos)]
@@ -156,4 +156,4 @@ if __name__ == "__main__":
     if len(a) < 2:
         sys.exit(__doc__)
     generar(a[0], a[1], a[a.index("--salida") + 1] if "--salida" in a else "test/nexus",
-            a[a.index("--monto-max") + 1] if "--monto-max" in a else "1e24")
+            a[a.index("--monto-max") + 1] if "--monto-max" in a else "1e24", sin_dueno="--sin-dueno" in a)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mapa de superficie y cobertura obligatoria.
 
-  mapa.py armar <proyecto> [--alcance scope.txt] [--sin-compilar]
+  mapa.py armar <proyecto> [--alcance scope.txt] [--sin-compilar] [--con-vistas]
       Compila (forge build --ast), lista cada contrato del alcance y cada función que cambia estado,
       con sus guardias, qué variables escribe (siguiendo llamadas internas) y qué llamadas externas hace.
       Escribe <proyecto>/superhunter/mapa.json, mapa.md y una plantilla revision.json.
@@ -20,15 +20,15 @@ ENFOQUES = ["permisos", "dueno", "bloqueos", "contabilidad", "oraculos", "integr
             "inicializacion", "reentrada", "economia", "docs"]
 
 
-def armar(proyecto, alcance_archivo=None, compilar=True):
+def armar(proyecto, alcance_archivo=None, compilar=True, con_vistas=False):
     if compilar:
         solast.compilar(proyecto)
     alcance = solast.leer_alcance(proyecto, alcance_archivo)
     ix = solast.Indice(proyecto, alcance=alcance)
     mapa = {"proyecto": str(proyecto), "alcance": sorted(alcance) if alcance else None, "contratos": []}
-    for cid in sorted(ix.contratos_concretos(), key=lambda c: ix.ruta_de[c]):
+    for cid in sorted(ix.contratos_concretos(con_abstractos=True), key=lambda c: ix.ruta_de[c]):
         filas = []
-        for fid in ix.entradas(cid):
+        for fid in ix.entradas(cid, con_vistas=con_vistas):
             t = ix.transitivo(fid, cid)
             filas.append({
                 "funcion": ix.firma(ix.funcs[fid]),
@@ -55,10 +55,12 @@ def armar(proyecto, alcance_archivo=None, compilar=True):
                       + (f"; llamadas de bajo nivel: {f['bajo_nivel']}" if f["bajo_nivel"] else ""))
         md.append("")
     (sal / "mapa.md").write_text("\n".join(md))
+    # revision.json se fusiona: conserva las marcas que ya había y agrega funciones nuevas
     rev = sal / "revision.json"
-    if not rev.exists():
-        rev.write_text(json.dumps({c["contrato"]: {f["funcion"]: [] for f in c["entradas"]} for c in mapa["contratos"]},
-                                  indent=1, ensure_ascii=False))
+    previo = json.loads(rev.read_text()) if rev.exists() else {}
+    nuevo = {c["contrato"]: {f["funcion"]: previo.get(c["contrato"], {}).get(f["funcion"], []) for f in c["entradas"]}
+             for c in mapa["contratos"]}
+    rev.write_text(json.dumps(nuevo, indent=1, ensure_ascii=False))
     print(f"{len(mapa['contratos'])} contratos, {total} funciones que cambian estado -> {sal}/mapa.md")
     return mapa
 
@@ -89,7 +91,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) >= 2 and a[0] == "armar":
         alc = a[a.index("--alcance") + 1] if "--alcance" in a else None
-        armar(a[1], alc, compilar="--sin-compilar" not in a)
+        armar(a[1], alc, compilar="--sin-compilar" not in a, con_vistas="--con-vistas" in a)
     elif len(a) >= 2 and a[0] == "revisar":
         sys.exit(revisar(a[1]))
     else:

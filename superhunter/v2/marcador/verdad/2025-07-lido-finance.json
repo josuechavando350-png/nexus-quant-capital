@@ -1,0 +1,30 @@
+{
+ "slug": "2025-07-lido-finance",
+ "fuente": "https://code4rena.com/reports/2025-07-lido-finance",
+ "hallazgos": [
+  {
+   "id": "L-01",
+   "sev": "L",
+   "titulo": "processBadPerformanceProof revierte completo por una entrada inválida",
+   "clase": "bloqueo",
+   "archivos": [
+    "CSStrikes.sol"
+   ],
+   "funciones": [
+    "processBadPerformanceProof"
+   ]
+  },
+  {
+   "id": "L-02",
+   "sev": "L",
+   "titulo": "Cambiar la raíz Merkle a mitad de temporada invalida pruebas",
+   "clase": "dueno",
+   "archivos": [
+    "VettedGate.sol"
+   ],
+   "funciones": [
+    "setTreeParams"
+   ]
+  }
+ ]
+}

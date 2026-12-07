@@ -1,0 +1,269 @@
+{
+ "Factory": {
+  "deploy(address,bytes32)": [
+   "permisos",
+   "inicializacion",
+   "economia",
+   "docs",
+   "cadenas",
+   "bloqueos"
+  ]
+ },
+ "Guest": {
+  "fallback()": [
+   "permisos",
+   "reentrada",
+   "integraciones",
+   "bloqueos",
+   "docs"
+  ]
+ },
+ "Stage1Module": {
+  "validateUserOp(struct PackedUserOperation,bytes32,uint256)": [
+   "permisos",
+   "integraciones",
+   "docs",
+   "cadenas",
+   "reentrada",
+   "bloqueos"
+  ],
+  "executeUserOp(bytes)": [
+   "permisos",
+   "reentrada",
+   "integraciones",
+   "docs"
+  ],
+  "addHook(bytes4,address)": [
+   "permisos",
+   "docs",
+   "reentrada"
+  ],
+  "removeHook(bytes4)": [
+   "permisos",
+   "docs",
+   "reentrada"
+  ],
+  "tokensReceived(address,address,address,uint256,bytes,bytes)": [
+   "permisos",
+   "integraciones",
+   "reentrada"
+  ],
+  "fallback()": [
+   "permisos",
+   "reentrada",
+   "integraciones",
+   "bloqueos",
+   "docs"
+  ],
+  "receive()": [
+   "bloqueos"
+  ],
+  "execute(bytes,bytes)": [
+   "permisos",
+   "cadenas",
+   "reentrada",
+   "bloqueos",
+   "docs",
+   "economia",
+   "contabilidad",
+   "inicializacion",
+   "integraciones"
+  ],
+  "selfExecute(bytes)": [
+   "permisos",
+   "reentrada",
+   "docs"
+  ],
+  "updateImplementation(address)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno"
+  ],
+  "setStaticSignature(bytes32,address,uint96)": [
+   "permisos",
+   "docs",
+   "cadenas"
+  ],
+  "updateImageHash(bytes32)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno",
+   "cadenas"
+  ]
+ },
+ "Stage2Module": {
+  "validateUserOp(struct PackedUserOperation,bytes32,uint256)": [
+   "permisos",
+   "integraciones",
+   "docs",
+   "cadenas",
+   "reentrada",
+   "bloqueos"
+  ],
+  "executeUserOp(bytes)": [
+   "permisos",
+   "reentrada",
+   "integraciones",
+   "docs"
+  ],
+  "addHook(bytes4,address)": [
+   "permisos",
+   "docs",
+   "reentrada"
+  ],
+  "removeHook(bytes4)": [
+   "permisos",
+   "docs",
+   "reentrada"
+  ],
+  "tokensReceived(address,address,address,uint256,bytes,bytes)": [
+   "permisos",
+   "integraciones",
+   "reentrada"
+  ],
+  "fallback()": [
+   "permisos",
+   "reentrada",
+   "integraciones",
+   "bloqueos",
+   "docs"
+  ],
+  "receive()": [
+   "bloqueos"
+  ],
+  "execute(bytes,bytes)": [
+   "permisos",
+   "cadenas",
+   "reentrada",
+   "bloqueos",
+   "docs",
+   "economia",
+   "contabilidad",
+   "inicializacion",
+   "integraciones"
+  ],
+  "selfExecute(bytes)": [
+   "permisos",
+   "reentrada",
+   "docs"
+  ],
+  "updateImplementation(address)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno"
+  ],
+  "setStaticSignature(bytes32,address,uint96)": [
+   "permisos",
+   "docs",
+   "cadenas"
+  ],
+  "updateImageHash(bytes32)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno",
+   "cadenas"
+  ]
+ },
+ "Passkeys": {},
+ "Recovery": {
+  "queuePayload(address,address,struct Payload.Decoded,bytes)": [
+   "permisos",
+   "cadenas",
+   "docs",
+   "economia",
+   "bloqueos",
+   "reentrada",
+   "integraciones"
+  ]
+ },
+ "SessionManager": {
+  "incrementUsageLimit(struct UsageLimit[])": [
+   "permisos",
+   "contabilidad",
+   "docs",
+   "reentrada",
+   "bloqueos",
+   "economia"
+  ]
+ },
+ "Hooks": {
+  "addHook(bytes4,address)": [
+   "permisos",
+   "docs",
+   "reentrada"
+  ],
+  "removeHook(bytes4)": [
+   "permisos",
+   "docs",
+   "reentrada"
+  ],
+  "tokensReceived(address,address,address,uint256,bytes,bytes)": [
+   "permisos",
+   "integraciones",
+   "reentrada"
+  ],
+  "fallback()": [
+   "permisos",
+   "reentrada",
+   "integraciones",
+   "bloqueos",
+   "docs"
+  ],
+  "receive()": [
+   "bloqueos"
+  ]
+ },
+ "Implementation": {
+  "updateImplementation(address)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno"
+  ]
+ },
+ "Nonce": {},
+ "Stage1Auth": {
+  "updateImplementation(address)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno"
+  ],
+  "setStaticSignature(bytes32,address,uint96)": [
+   "permisos",
+   "docs",
+   "cadenas"
+  ],
+  "updateImageHash(bytes32)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno",
+   "cadenas"
+  ]
+ },
+ "Stage2Auth": {
+  "updateImplementation(address)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno"
+  ],
+  "setStaticSignature(bytes32,address,uint96)": [
+   "permisos",
+   "docs",
+   "cadenas"
+  ],
+  "updateImageHash(bytes32)": [
+   "permisos",
+   "inicializacion",
+   "docs",
+   "dueno",
+   "cadenas"
+  ]
+ }
+}

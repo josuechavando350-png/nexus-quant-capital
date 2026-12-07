@@ -1,0 +1,411 @@
+{
+ "slug": "2025-08-gte-perps",
+ "fuente": "https://code4rena.com/reports/2025-08-gte-perps-and-launchpad",
+ "hallazgos": [
+  {
+   "id": "H-01",
+   "sev": "H",
+   "titulo": "DoS de gas por recorrer la cola de retiros de GTL",
+   "clase": "gas",
+   "archivos": [
+    "GTL.sol"
+   ],
+   "funciones": [
+    "processWithdrawals",
+    "cancelWithdrawal"
+   ]
+  },
+  {
+   "id": "H-02",
+   "sev": "H",
+   "titulo": "Lado bid del backstop congelado por tick size",
+   "clase": "bloqueo",
+   "archivos": [
+    "Market.sol",
+    "CLOBLib.sol",
+    "Book.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "H-03",
+   "sev": "H",
+   "titulo": "burn del par sobreestima distribuciones con fees acumuladas",
+   "clase": "contabilidad",
+   "archivos": [
+    "GTELaunchpadV2Pair.sol"
+   ],
+   "funciones": [
+    "burn"
+   ]
+  },
+  {
+   "id": "H-04",
+   "sev": "H",
+   "titulo": "swap del par drena fondos (fees cuentan como liquidez)",
+   "clase": "contabilidad",
+   "archivos": [
+    "GTELaunchpadV2Pair.sol"
+   ],
+   "funciones": [
+    "swap"
+   ]
+  },
+  {
+   "id": "H-05",
+   "sev": "H",
+   "titulo": "mint del par regala LP con fees acumuladas",
+   "clase": "contabilidad",
+   "archivos": [
+    "GTELaunchpadV2Pair.sol"
+   ],
+   "funciones": [
+    "mint"
+   ]
+  },
+  {
+   "id": "H-06",
+   "sev": "H",
+   "titulo": "Donaciones con quoteToken arbitrario drenan recompensas del Distributor",
+   "clase": "permisos",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "addRewards"
+   ]
+  },
+  {
+   "id": "H-07",
+   "sev": "H",
+   "titulo": "Shares de recompensa en cero traban el par (addRewards revierte)",
+   "clase": "bloqueo",
+   "archivos": [
+    "LaunchToken.sol",
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "addRewards"
+   ]
+  },
+  {
+   "id": "H-08",
+   "sev": "H",
+   "titulo": "Dirección CREATE2 del par no coincide con la factory",
+   "clase": "integracion",
+   "archivos": [
+    "Launchpad.sol"
+   ],
+   "funciones": [
+    "pairFor"
+   ]
+  },
+  {
+   "id": "H-09",
+   "sev": "H",
+   "titulo": "DoS de graduación con donación de 1 wei",
+   "clase": "bloqueo",
+   "archivos": [
+    "Launchpad.sol"
+   ],
+   "funciones": [
+    "_graduate"
+   ]
+  },
+  {
+   "id": "H-10",
+   "sev": "H",
+   "titulo": "El par no cobra fee del monto del swap",
+   "clase": "contabilidad",
+   "archivos": [
+    "GTELaunchpadV2Pair.sol"
+   ],
+   "funciones": [
+    "swap"
+   ]
+  },
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "Cambio de apalancamiento reembolsa margen que respalda pérdidas",
+   "clase": "contabilidad",
+   "archivos": [
+    "PerpManager.sol",
+    "CollateralManager.sol"
+   ],
+   "funciones": [
+    "setPositionLeverage"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "Órdenes expiradas cuentan en mid/impact price",
+   "clase": "oraculo",
+   "archivos": [
+    "Market.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "EMA del mark price con demasiado rezago",
+   "clase": "oraculo",
+   "archivos": [
+    "Market.sol"
+   ],
+   "funciones": [
+    "getBasisSpreadEMA"
+   ]
+  },
+  {
+   "id": "M-04",
+   "sev": "M",
+   "titulo": "Subir apalancamiento rompe la regla de retiro de margen",
+   "clase": "contabilidad",
+   "archivos": [
+    "PerpManager.sol"
+   ],
+   "funciones": [
+    "setPositionLeverage"
+   ]
+  },
+  {
+   "id": "M-05",
+   "sev": "M",
+   "titulo": "Funciones críticas operan durante el apagado de emergencia",
+   "clase": "permisos",
+   "archivos": [
+    "PerpManager.sol"
+   ],
+   "funciones": [
+    "addMargin",
+    "removeMargin"
+   ]
+  },
+  {
+   "id": "M-06",
+   "sev": "M",
+   "titulo": "Liquidación se atasca fuera de la banda de divergencia",
+   "clase": "bloqueo",
+   "archivos": [
+    "CLOBLib.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "M-07",
+   "sev": "M",
+   "titulo": "Llenados parciales antes de amendOrder",
+   "clase": "adelanto",
+   "archivos": [
+    "PerpManager.sol",
+    "OrderLib.sol"
+   ],
+   "funciones": [
+    "amendLimitOrder"
+   ]
+  },
+  {
+   "id": "M-08",
+   "sev": "M",
+   "titulo": "Órdenes reduce-only inflan quoteOI y traban el libro",
+   "clase": "bloqueo",
+   "archivos": [
+    "Book.sol"
+   ],
+   "funciones": [
+    "addOrderToBook"
+   ]
+  },
+  {
+   "id": "M-09",
+   "sev": "M",
+   "titulo": "GTL vulnerable a ataque de inflación",
+   "clase": "contabilidad",
+   "archivos": [
+    "GTL.sol"
+   ],
+   "funciones": [
+    "deposit"
+   ]
+  },
+  {
+   "id": "M-10",
+   "sev": "M",
+   "titulo": "_movePop quita el activo equivocado",
+   "clase": "contabilidad",
+   "archivos": [
+    "ClearingHouse.sol"
+   ],
+   "funciones": [
+    "_movePop"
+   ]
+  },
+  {
+   "id": "M-11",
+   "sev": "M",
+   "titulo": "Funding sin normalizar por tiempo",
+   "clase": "contabilidad",
+   "archivos": [
+    "FundingRateEngine.sol"
+   ],
+   "funciones": [
+    "_calcFundingIndex"
+   ]
+  },
+  {
+   "id": "M-12",
+   "sev": "M",
+   "titulo": "Órdenes post-only de GTL fuera de totalAssets (shares de más)",
+   "clase": "contabilidad",
+   "archivos": [
+    "ClearingHouse.sol",
+    "GTL.sol"
+   ],
+   "funciones": [
+    "placeOrder",
+    "totalAssets"
+   ]
+  },
+  {
+   "id": "M-13",
+   "sev": "M",
+   "titulo": "Reducción de apalancamiento máximo no aplica a posiciones viejas",
+   "clase": "dueno",
+   "archivos": [
+    "Market.sol"
+   ],
+   "funciones": [
+    "getPositionLeverage"
+   ]
+  },
+  {
+   "id": "M-14",
+   "sev": "M",
+   "titulo": "Margen negativo realizando uPnL indirectamente",
+   "clase": "contabilidad",
+   "archivos": [
+    "ClearingHouse.sol"
+   ],
+   "funciones": [
+    "rebalanceClose"
+   ]
+  },
+  {
+   "id": "M-15",
+   "sev": "M",
+   "titulo": "Pérdida por asumir posición cerrada en backstopLiquidate",
+   "clase": "contabilidad",
+   "archivos": [
+    "LiquidatorPanel.sol"
+   ],
+   "funciones": [
+    "backstopLiquidate"
+   ]
+  },
+  {
+   "id": "M-16",
+   "sev": "M",
+   "titulo": "Recompensas por share redondean a cero (precisión 1e12)",
+   "clase": "contabilidad",
+   "archivos": [
+    "RewardsTracker.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "M-17",
+   "sev": "M",
+   "titulo": "Transferencias de LaunchToken mandan recompensas al LaunchPad",
+   "clase": "contabilidad",
+   "archivos": [
+    "Distributor.sol"
+   ],
+   "funciones": [
+    "increaseStake"
+   ]
+  },
+  {
+   "id": "M-18",
+   "sev": "M",
+   "titulo": "Pre-creación del par desactiva hooks de recompensas",
+   "clase": "adelanto",
+   "archivos": [
+    "GTELaunchpadV2PairFactory.sol"
+   ],
+   "funciones": [
+    "createPair"
+   ]
+  },
+  {
+   "id": "M-19",
+   "sev": "M",
+   "titulo": "Vault LP desincronizado entre Launchpad y factory",
+   "clase": "dueno",
+   "archivos": [
+    "Launchpad.sol"
+   ],
+   "funciones": [
+    "updateLaunchpadLPVault"
+   ]
+  },
+  {
+   "id": "M-20",
+   "sev": "M",
+   "titulo": "Overflow de acumuladores de precio en el par",
+   "clase": "bloqueo",
+   "archivos": [
+    "GTELaunchpadV2Pair.sol"
+   ],
+   "funciones": [
+    "_update"
+   ]
+  },
+  {
+   "id": "M-21",
+   "sev": "M",
+   "titulo": "Se salta el chequeo de destinatario y se pre-siembra el par",
+   "clase": "adelanto",
+   "archivos": [
+    "Launchpad.sol"
+   ],
+   "funciones": [
+    "pairFor"
+   ]
+  },
+  {
+   "id": "M-22",
+   "sev": "M",
+   "titulo": "Un usuario impide que otros reciban recompensas",
+   "clase": "bloqueo",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-23",
+   "sev": "M",
+   "titulo": "Redondeo a la baja en la cotización permite compras baratas",
+   "clase": "contabilidad",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-24",
+   "sev": "M",
+   "titulo": "Slippage no se aplica en la graduación",
+   "clase": "economia",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-25",
+   "sev": "M",
+   "titulo": "Bonding shares se reducen mal al transferir LaunchToken",
+   "clase": "contabilidad",
+   "archivos": [],
+   "funciones": []
+  }
+ ]
+}

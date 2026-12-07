@@ -6,12 +6,14 @@ Archivos por concurso (slug = nombre del repo de Code4rena):
                          Se llena SOLO después de que nuestros hallazgos estén escritos.
   hallazgos/<slug>.json  {"hallazgos": [{"id": "N-01", "sev": "H|M|L", "titulo": ..., "clase": ..., "archivos": [...],
                                           "funciones": [...], "poc": true|false}]}
-  calif/<slug>.json      {"N-01": "M-03", "N-02": "M-01~", "N-03": null}
+  calif/<slug>.json      {"N-01": "M-03", "N-02": ["M-01", "H-02~"], "N-03": null}
                          Emparejamiento decidido por una persona (o un revisor aparte). "~" = acierto parcial.
+                         Una lista cuenta para recall en todos; para precisión manda el primero.
+                         Si nuestro hallazgo era L y coincide con una H/M oficial, cuenta como parcial.
 
 Uso:
   score.py sugerir <slug>           propone emparejamientos por archivos, funciones y clase (ayuda, no decide)
-  score.py calificar dev|cerrado|<slug>... [--json]
+  score.py calificar dev|cerrado|<slug>... [--json] [--juez]   (--juez usa calif_juez/ de un juez independiente)
 """
 import json
 import sys
@@ -49,8 +51,11 @@ def sugerir(slug):
         print(f"{h['id']} [{h['sev']}] {h['titulo'][:70]} -> {opciones}")
 
 
+CARPETA_CALIF = "calif"
+
+
 def calificar_uno(slug):
-    nos, ver, cal = cargar("hallazgos", slug), cargar("verdad", slug), cargar("calif", slug)
+    nos, ver, cal = cargar("hallazgos", slug), cargar("verdad", slug), cargar(CARPETA_CALIF, slug)
     if ver is None or nos is None or cal is None:
         return {"slug": slug, "estado": "incompleto",
                 "falta": [n for n, x in (("verdad", ver), ("hallazgos", nos), ("calif", cal)) if x is None]}
@@ -61,15 +66,23 @@ def calificar_uno(slug):
     validos = parciales = falsos = 0
     poc_total = poc_validos = 0
     for h in nos["hallazgos"]:
-        destino = cal.get(h["id"])
+        destinos = cal.get(h["id"])
+        destinos = destinos if isinstance(destinos, list) else ([destinos] if destinos else [])
+        # un hallazgo que se reporta como L y coincide con una H/M oficial cuenta solo como parcial:
+        # en Code4rena un Low no se sube a H/M después
+        bajo = h["sev"] not in ALTAS
+        for d in destinos:
+            oid_d = d.rstrip("~")
+            if oid_d not in oficiales:
+                raise ValueError(f"{slug}: {h['id']} apunta a {oid_d}, que no está en la verdad")
+            if oficiales[oid_d]["sev"] in ALTAS:
+                parcial_d = d.endswith("~") or bajo
+                previo = tocados.get(oid_d)
+                tocados[oid_d] = "completo" if (not parcial_d or previo == "completo") else "parcial"
+        destino = destinos[0] if destinos else None
         parcial = bool(destino and destino.endswith("~"))
         oid = destino.rstrip("~") if destino else None
-        if oid and oid not in oficiales:
-            raise ValueError(f"{slug}: {h['id']} apunta a {oid}, que no está en la verdad")
         es_hm = bool(oid) and oficiales[oid]["sev"] in ALTAS
-        if es_hm:
-            previo = tocados.get(oid)
-            tocados[oid] = "completo" if (not parcial or previo == "completo") else "parcial"
         if h["sev"] in ALTAS:
             if es_hm and not parcial:
                 validos += 1
@@ -114,6 +127,9 @@ def main(argv):
         return sugerir(argv[1])
     if argv[0] != "calificar":
         sys.exit(__doc__)
+    global CARPETA_CALIF
+    if "--juez" in argv:
+        CARPETA_CALIF = "calif_juez"  # emparejamiento de un juez independiente
     bench = json.loads((AQUI / "bench.json").read_text())
     slugs = []
     for a in argv[1:]:

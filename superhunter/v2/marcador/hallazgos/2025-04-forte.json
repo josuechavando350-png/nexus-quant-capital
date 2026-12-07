@@ -1,0 +1,77 @@
+{
+ "slug": "2025-04-forte",
+ "hallazgos": [
+  {
+   "id": "N-01",
+   "sev": "H",
+   "titulo": "add/sub devuelven una mantisa de 72 digitos sin la bandera L cuando la resta de numeros L pierde exactamente 4 digitos; toda operacion posterior (lt/gt/mul/add/sqrt) da basura",
+   "clase": "bordes",
+   "archivos": ["Float128.sol"],
+   "funciones": ["add", "sub"],
+   "poc": true,
+   "poc_ruta": "test/nexus/NexusPoC.t.sol::test_N01_subLosesLFlag_realisticAmounts, test_N01_downstreamOpsOnBrokenDiff",
+   "causa": "En la rama isSubtraction de add/sub, si `addition` ya tiene 38 o 72 digitos se salta la normalizacion; el `else if` solo baja a M cuando rExp < 8140 (exp < -52). Si el resultado tiene 72 digitos y exp >= -52 nunca se pone MANTISSA_L_FLAG_MASK (r solo lleva los bits del exponente). Igual, un resultado de 38 digitos con exp > -18 se queda como M no canonico.",
+   "impacto": "Con montos comunes (enteros >= ~1e23, p. ej. 500000e18 - 499950e18) el resultado se decodifica bien pero queda marcado como M: 50 tokens < 1 token (lt=true, gt=false), 50 tokens * 1 = 1.15e39*1e-51, 5e19 + 1e-20 = -2.48e-15, sqrt da otro valor. Cualquier integrador que compare o siga operando con una resta de cantidades grandes toma decisiones con valores corruptos (liquidaciones, limites, pagos)."
+  },
+  {
+   "id": "N-02",
+   "sev": "M",
+   "titulo": "sqrt de un numero L con exponente impar >= 73 sale 10 veces mas chico",
+   "clase": "bordes",
+   "archivos": ["Float128.sol"],
+   "funciones": ["sqrt"],
+   "poc": true,
+   "poc_ruta": "test/nexus/NexusPoC.t.sol::test_N02_sqrtOddExponentOffBy10",
+   "causa": "En la rama L de sqrt, con exponente impar aMan se multiplica por 10 y la raiz tiene 73 digitos; el codigo hace rMan/=10 y ++rExp ANTES de rExp = rExp/2. Con rExp positivo (exp_par - 72 >= 0) la division entera trunca hacia cero y se pierde el +1, asi que el exponente queda uno abajo.",
+   "impacto": "sqrt(1e144) = 1e71 (deberia 1e72), sqrt(4e146) = 2e72; 100% de los numeros L con exponente impar >= 73 (valores >= 1e144, dentro del rango documentado de +-3000) dan un resultado con error de 10x, contra el 0 ULP prometido. La prueba del patrocinador acotaba aExp a [-74, 1] (TODO)."
+  },
+  {
+   "id": "N-03",
+   "sev": "M",
+   "titulo": "sqrt(0) ejecuta stop(): termina con exito toda la llamada del contrato integrador y se salta el codigo posterior",
+   "clase": "bloqueo",
+   "archivos": ["Float128.sol"],
+   "funciones": ["sqrt"],
+   "poc": true,
+   "poc_ruta": "test/nexus/NexusPoC.t.sol::test_N03_sqrtZeroHaltsCaller",
+   "causa": "`if iszero(a) { stop() }` dentro del assembly de una funcion internal: STOP detiene el marco de ejecucion completo del contrato que usa la libreria, no solo la funcion.",
+   "impacto": "Cualquier funcion de un integrador que calcule sqrt de un valor que puede ser 0 termina 'exitosa' sin retornar datos: los cambios de estado anteriores quedan, los posteriores (checks, actualizaciones, transferencias) nunca corren; un llamador tipado revierte al decodificar. La prueba testEncoded_sqrt_0 del patrocinador pasa en vacio por la misma razon."
+  },
+  {
+   "id": "N-04",
+   "sev": "M",
+   "titulo": "le/ge devuelven false para valores iguales con distinta codificacion (div vs divL, toPackedFloat de 72 digitos): ni <=, ni >=, ni <, ni >",
+   "clase": "especificacion",
+   "archivos": ["Float128.sol"],
+   "funciones": ["le", "ge", "eq"],
+   "poc": true,
+   "poc_ruta": "test/nexus/NexusPoC.t.sol::test_N04_leGeFalseForEqualValues",
+   "causa": "le/ge solo devuelven true por igualdad cuando los 256 bits son identicos; tras llevar ambos a tamano L, con exponentes iguales usan lt/gt estrictos de mantisa. La propia libreria produce codificaciones distintas del mismo valor (divL siempre L, toPackedFloat conserva L para mantisas de 72 digitos con exponente <= -52, y sub puede dejar M de 38 digitos con exp > -18).",
+   "impacto": "0.25 (div) frente a 0.25 (divL): lt, gt, le y ge son todos false aunque sub da 0. Un `require(balance.ge(amount))` revierte con saldo exactamente suficiente y cualquier logica de <= / >= toma la rama equivocada en igualdad; eq() tambien falla."
+  },
+  {
+   "id": "N-05",
+   "sev": "M",
+   "titulo": "ln no valida el dominio: ln(-x) devuelve ln(x), ln(-1)=0 y ln(0) devuelve un numero finito (~ -18781.45)",
+   "clase": "bordes",
+   "archivos": ["Ln.sol"],
+   "funciones": ["ln", "ln_helper"],
+   "poc": true,
+   "poc_ruta": "test/nexus/NexusPoC.t.sol::test_N05_lnNegativeAndZero",
+   "causa": "ln solo extrae la mantisa con MANTISSA_MASK (se pierde el bit de signo) y no revisa cero ni negativos, a diferencia de sqrt que revierte con negativos.",
+   "impacto": "Un integrador que calcula ln de un valor que se volvio negativo o cero recibe un resultado real y plausible en vez de una reversion, y sigue operando con el (p. ej. tasas, curvas de precio, tasas de interes continuas)."
+  },
+  {
+   "id": "N-06",
+   "sev": "L",
+   "titulo": "ln excede la tolerancia documentada de 99 ULP (hasta ~104 ULP) con entradas L de 72 digitos en [1.1, 1.105)",
+   "clase": "contabilidad",
+   "archivos": ["Ln.sol"],
+   "funciones": ["ln_helper"],
+   "poc": false,
+   "poc_ruta": "",
+   "causa": "Para x >= 1 con mantisa L, ln_helper trunca la mantisa a 38 digitos (mantissa /= 1e34) antes de calcular 1/x; el error de esa truncacion (~91 ULP cerca de 1.1) mas el del algoritmo supera 99 ULP. Contradice la nota 'passing a large-mantissa input will have better precision'.",
+   "impacto": "56 de 1500 entradas dirigidas superan 99 ULP (max 103.6); error relativo ~1e-36, impacto economico minimo."
+  }
+ ]
+}

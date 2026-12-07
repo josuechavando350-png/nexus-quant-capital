@@ -59,10 +59,24 @@ def caminar(n):
             pila.extend(x)
 
 
+def carpeta_salida(proyecto):
+    """La carpeta de artefactos de forge: `out` por defecto, o la que diga foundry.toml (p. ej. artifacts-forge)."""
+    toml = Path(proyecto) / "foundry.toml"
+    if toml.exists():
+        m = re.search(r'^\s*out\s*=\s*["\']([^"\']+)["\']', toml.read_text(errors="ignore"), re.M)
+        if m and (Path(proyecto) / m.group(1)).is_dir():
+            return m.group(1)
+    for cand in ("out", "artifacts-forge", "forge-out"):
+        if (Path(proyecto) / cand).is_dir():
+            return cand
+    return "out"
+
+
 class Indice:
-    def __init__(self, proyecto, out_dir="out", alcance=None):
+    def __init__(self, proyecto, out_dir=None, alcance=None):
         self.proyecto = Path(proyecto)
         self.unidades = {}
+        out_dir = out_dir or carpeta_salida(proyecto)
         for f in glob.glob(str(self.proyecto / out_dir / "**" / "*.json"), recursive=True):
             try:
                 d = json.load(open(f))
@@ -134,10 +148,18 @@ class Indice:
         # el scope.txt puede estar un nivel arriba (p. ej. "evm/src/X.sol" contra "src/X.sol")
         return any(ruta == a or a.endswith("/" + ruta) or ruta.endswith("/" + a) for a in self.alcance)
 
-    def contratos_concretos(self):
-        for cid, c in self.contratos.items():
-            if c.get("contractKind") == "contract" and not c.get("abstract") and self.en_alcance(cid):
-                yield cid
+    def contratos_concretos(self, con_abstractos=False):
+        """Contratos del alcance. Con con_abstractos, también los abstractos del alcance que ningún contrato
+        concreto del alcance hereda (si no, sus funciones no aparecerían en ningún lado)."""
+        concretos = [cid for cid, c in self.contratos.items()
+                     if c.get("contractKind") == "contract" and not c.get("abstract") and self.en_alcance(cid)]
+        yield from concretos
+        if con_abstractos:
+            heredados = {b for c in concretos for b in self.linealizacion(c)}
+            for cid, c in self.contratos.items():
+                if c.get("contractKind") == "contract" and c.get("abstract") and self.en_alcance(cid) \
+                        and cid not in heredados:
+                    yield cid
 
     # ---------- funciones visibles y resolución ----------
     @staticmethod
@@ -161,8 +183,9 @@ class Indice:
                     return m["id"]
         return fid
 
-    def entradas(self, cid):
-        """Funciones externas o públicas que cambian estado (incluye heredadas), ya resueltas."""
+    def entradas(self, cid, con_vistas=False):
+        """Funciones externas o públicas que cambian estado (incluye heredadas), ya resueltas.
+        Con con_vistas también las view (útil cuando la superficie es validación de firmas)."""
         vistas, out = set(), []
         for b in self.linealizacion(cid):
             for m in self.contratos[b].get("nodes", []):
@@ -172,7 +195,7 @@ class Indice:
                     continue
                 if m.get("visibility") not in ("external", "public"):
                     continue
-                if m.get("stateMutability") in ("view", "pure"):
+                if m.get("stateMutability") in ("view", "pure") and not con_vistas:
                     continue
                 s = self.firma(m)
                 if s in vistas:

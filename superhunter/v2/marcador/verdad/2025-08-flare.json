@@ -1,0 +1,52 @@
+{
+ "slug": "2025-08-flare",
+ "fuente": "https://code4rena.com/reports/2025-08-flare-fasset",
+ "hallazgos": [
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "Al dueño del vault le conviene no cambiar colateral inválido en liquidación",
+   "clase": "economia",
+   "archivos": [
+    "LiquidationPaymentStrategy.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "Saldo subyacente del agente inflable sin poder impugnarlo",
+   "clase": "especificacion",
+   "archivos": [
+    "CoreVaultClientFacet.sol",
+    "ChallengesFacet.sol"
+   ],
+   "funciones": [
+    "transferToCoreVault"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "El dueño del agente roba recompensas acumuladas (upgradeWNatContract)",
+   "clase": "permisos",
+   "archivos": [
+    "CollateralPool.sol"
+   ],
+   "funciones": [
+    "claimDelegationRewards",
+    "upgradeWNatContract"
+   ]
+  },
+  {
+   "id": "M-04",
+   "sev": "M",
+   "titulo": "Liquidadores sin protección de slippage",
+   "clase": "economia",
+   "archivos": [
+    "LiquidationFacet.sol"
+   ],
+   "funciones": []
+  }
+ ]
+}

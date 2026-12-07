@@ -1,0 +1,286 @@
+{
+ "slug": "2026-01-olas",
+ "fuente": "https://code4rena.com/reports/2026-01-olas",
+ "hallazgos": [
+  {
+   "id": "H-01",
+   "sev": "H",
+   "titulo": "TWAP de UniswapPriceOracle siempre igual al spot",
+   "clase": "oraculo",
+   "archivos": [
+    "UniswapPriceOracle.sol"
+   ],
+   "funciones": [
+    "validatePrice"
+   ]
+  },
+  {
+   "id": "H-02",
+   "sev": "H",
+   "titulo": "checkPoolAndGetCenterPrice compara el TWAP consigo mismo",
+   "clase": "oraculo",
+   "archivos": [
+    "LiquidityManagerCore.sol"
+   ],
+   "funciones": [
+    "checkPoolAndGetCenterPrice"
+   ]
+  },
+  {
+   "id": "H-03",
+   "sev": "H",
+   "titulo": "Oráculo Balancer usa saldos del vault como precio",
+   "clase": "oraculo",
+   "archivos": [
+    "BalancerPriceOracle.sol"
+   ],
+   "funciones": [
+    "getPrice",
+    "updatePrice"
+   ]
+  },
+  {
+   "id": "H-04",
+   "sev": "H",
+   "titulo": "TWAP de Balancer mal calculado",
+   "clase": "oraculo",
+   "archivos": [
+    "BalancerPriceOracle.sol"
+   ],
+   "funciones": [
+    "updatePrice"
+   ]
+  },
+  {
+   "id": "H-05",
+   "sev": "H",
+   "titulo": "Reentrada entre servicios en StakingBase._withdraw",
+   "clase": "reentrada",
+   "archivos": [
+    "StakingBase.sol"
+   ],
+   "funciones": [
+    "_withdraw"
+   ]
+  },
+  {
+   "id": "H-06",
+   "sev": "H",
+   "titulo": "Reentrada en ServiceManager.create",
+   "clase": "reentrada",
+   "archivos": [
+    "ServiceManager.sol"
+   ],
+   "funciones": [
+    "create"
+   ]
+  },
+  {
+   "id": "H-07",
+   "sev": "H",
+   "titulo": "Firmas de registro sin deadline",
+   "clase": "firmas",
+   "archivos": [
+    "ServiceManager.sol"
+   ],
+   "funciones": [
+    "registerAgentsWithSignature"
+   ]
+  },
+  {
+   "id": "H-08",
+   "sev": "H",
+   "titulo": "Guarda de precio invertida en LiquidityManagerCore",
+   "clase": "oraculo",
+   "archivos": [
+    "LiquidityManagerCore.sol"
+   ],
+   "funciones": [
+    "checkPoolAndGetCenterPrice"
+   ]
+  },
+  {
+   "id": "H-09",
+   "sev": "H",
+   "titulo": "Firma sin bono máximo",
+   "clase": "firmas",
+   "archivos": [
+    "ServiceManager.sol"
+   ],
+   "funciones": [
+    "registerAgentsWithSignature"
+   ]
+  },
+  {
+   "id": "H-10",
+   "sev": "H",
+   "titulo": "Reentrada por callbacks de token",
+   "clase": "reentrada",
+   "archivos": [
+    "StakingBase.sol",
+    "ServiceManager.sol"
+   ],
+   "funciones": [
+    "_claim",
+    "_withdraw",
+    "create"
+   ]
+  },
+  {
+   "id": "H-11",
+   "sev": "H",
+   "titulo": "cumulativePrice se corrompe al rechazar actualizaciones",
+   "clase": "oraculo",
+   "archivos": [
+    "BalancerPriceOracle.sol"
+   ],
+   "funciones": [
+    "updatePrice"
+   ]
+  },
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "GuardCM no verifica valor ni reembolsos de Arbitrum",
+   "clase": "cadenas",
+   "archivos": [
+    "GuardCM.sol"
+   ],
+   "funciones": [
+    "_verifySchedule"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "validatePrice de Uniswap se bloquea por bloque con sync()",
+   "clase": "bloqueo",
+   "archivos": [
+    "UniswapPriceOracle.sol"
+   ],
+   "funciones": [
+    "validatePrice"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "price cumulative invertido en el oráculo Uniswap",
+   "clase": "oraculo",
+   "archivos": [
+    "UniswapPriceOracle.sol"
+   ],
+   "funciones": [
+    "validatePrice"
+   ]
+  },
+  {
+   "id": "M-04",
+   "sev": "M",
+   "titulo": "Unidades desalineadas en validatePrice bloquean la migración",
+   "clase": "bloqueo",
+   "archivos": [
+    "UniswapPriceOracle.sol"
+   ],
+   "funciones": [
+    "validatePrice"
+   ]
+  },
+  {
+   "id": "M-05",
+   "sev": "M",
+   "titulo": "validatePrice de Balancer usa TWAP viejo",
+   "clase": "oraculo",
+   "archivos": [
+    "BalancerPriceOracle.sol"
+   ],
+   "funciones": [
+    "validatePrice"
+   ]
+  },
+  {
+   "id": "M-06",
+   "sev": "M",
+   "titulo": "changeRanges manda toda la liquidez al tesoro fuera de rango",
+   "clase": "contabilidad",
+   "archivos": [
+    "LiquidityManagerCore.sol"
+   ],
+   "funciones": [
+    "changeRanges"
+   ]
+  },
+  {
+   "id": "M-07",
+   "sev": "M",
+   "titulo": "Bloqueo del buyback vía Slipstream (refundETH)",
+   "clase": "bloqueo",
+   "archivos": [
+    "BuyBackBurnerBalancer.sol"
+   ],
+   "funciones": [
+    "_performSwap"
+   ]
+  },
+  {
+   "id": "M-08",
+   "sev": "M",
+   "titulo": "Reparto proporcional mal con operador penalizado",
+   "clase": "contabilidad",
+   "archivos": [
+    "StakingBase.sol"
+   ],
+   "funciones": [
+    "_getRewardReceiversAndAmounts"
+   ]
+  },
+  {
+   "id": "M-09",
+   "sev": "M",
+   "titulo": "checkpoint no corrige effectiveBond a la baja",
+   "clase": "contabilidad",
+   "archivos": [
+    "Tokenomics.sol"
+   ],
+   "funciones": [
+    "checkpoint"
+   ]
+  },
+  {
+   "id": "M-10",
+   "sev": "M",
+   "titulo": "Recompensas indebidas manipulando checkpoints en sequías",
+   "clase": "economia",
+   "archivos": [
+    "StakingBase.sol"
+   ],
+   "funciones": [
+    "checkpoint"
+   ]
+  },
+  {
+   "id": "M-11",
+   "sev": "M",
+   "titulo": "Swap de Uniswap sin slippage (amountOutMinimum = 1)",
+   "clase": "economia",
+   "archivos": [
+    "BuyBackBurnerBalancer.sol"
+   ],
+   "funciones": [
+    "_performSwap"
+   ]
+  },
+  {
+   "id": "M-12",
+   "sev": "M",
+   "titulo": "Deadlock del oráculo Balancer por peso acumulado",
+   "clase": "bloqueo",
+   "archivos": [
+    "BalancerPriceOracle.sol"
+   ],
+   "funciones": [
+    "updatePrice"
+   ]
+  }
+ ]
+}

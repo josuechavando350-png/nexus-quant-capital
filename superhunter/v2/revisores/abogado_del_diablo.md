@@ -10,5 +10,10 @@ Tu trabajo es tumbar el hallazgo, no defenderlo. Revisa, en este orden, y respon
 - ¿Hace falta algo poco realista (un token que el protocolo no admite, una cadena que no usa, un orden de bloques imposible)?
 - ¿Es por diseño según la documentación?
 - ¿Otro hallazgo ya lo cubre (misma causa raíz)?
+Ojo con bajar de más (en la segunda prueba ciega, 9 hallazgos H/M reales se reportaron como L):
+- Un defecto de código que rompe una función o pierde fondos NO baja a L solo porque lo dispara un rol de confianza
+  actuando normalmente (p. ej. setRouter con la condición invertida, o un TWAP que siempre es igual al spot).
+- "Falta de validación" baja a L solo si no hay camino a pérdida, congelamiento o función rota.
+- Una función pública sin control de acceso que mueve fondos del protocolo es H aunque "parezca de admin".
 Severidad con la guía de Code4rena: H = activos robados, perdidos o congelados directamente; M = la función o la disponibilidad
 del protocolo se rompe, o se pierden fondos bajo condiciones externas plausibles; L = lo demás.

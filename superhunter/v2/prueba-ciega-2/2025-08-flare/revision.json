@@ -1,0 +1,2630 @@
+{
+ "AgentOwnerRegistry": {
+  "initialize(contract IGovernanceSettings,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "revokeAddress(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setManager(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "whitelistAndDescribeAgent(address,string,string,string,string)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setWorkAddress(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setAgentName(address,string)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setAgentDescription(address,string)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setAgentIconUrl(address,string)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setAgentTermsOfUseUrl(address,string)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "upgradeTo(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "upgradeToAndCall(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "executeGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "switchToProductionMode()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "AgentOwnerRegistryProxy": {
+  "fallback()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "receive()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "AgentVault": {
+  "initialize(contract IIAssetManager)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "buyCollateralPoolTokens()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdrawPoolFees(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "redeemCollateralPoolTokens(uint256,address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "depositCollateral(contract IERC20,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updateCollateral(contract IERC20)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdrawCollateral(contract IERC20,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "transferExternalToken(contract IERC20,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "destroy()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "payout(contract IERC20,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeTo(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "upgradeToAndCall(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "AgentVaultFactory": {
+  "create(contract IIAssetManager)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "AgentAlwaysAllowedMintersFacet": {
+  "addAlwaysAllowedMinterForAgent(address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "removeAlwaysAllowedMinterForAgent(address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ]
+ },
+ "AgentCollateralFacet": {
+  "announceVaultCollateralWithdrawal(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "announceAgentPoolTokenRedemption(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "beforeCollateralWithdrawal(contract IERC20,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updateCollateral(address,contract IERC20)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "switchVaultCollateral(address,contract IERC20)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeWNatContract(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "AgentInfoFacet": {},
+ "AgentPingFacet": {
+  "agentPing(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "agentPingResponse(address,uint256,string)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ]
+ },
+ "AgentSettingsFacet": {
+  "announceAgentSettingUpdate(address,string,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "executeAgentSettingUpdate(address,string)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ]
+ },
+ "AgentVaultAndPoolSupportFacet": {},
+ "AgentVaultManagementFacet": {
+  "createAgentVault(struct IAddressValidity.Proof,struct AgentSettings.Data)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "announceDestroyAgent(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "destroyAgent(address,address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeAgentVaultAndPool(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeAgentVaultsAndPools(uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "AssetManagerDiamondCutFacet": {
+  "diamondCut(struct IDiamond.FacetCut[],address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "executeGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "cancelGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "switchToProductionMode()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "AssetManagerInit": {
+  "init(contract IGovernanceSettings,address,struct AssetManagerSettings.Data,struct CollateralType.Data[])": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "upgradeERC165Identifiers()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "executeGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "cancelGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "switchToProductionMode()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "AvailableAgentsFacet": {
+  "makeAgentAvailable(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "announceExitAvailableAgentList(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "exitAvailableAgentList(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ]
+ },
+ "ChallengesFacet": {
+  "illegalPaymentChallenge(struct IBalanceDecreasingTransaction.Proof,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "doublePaymentChallenge(struct IBalanceDecreasingTransaction.Proof,struct IBalanceDecreasingTransaction.Proof,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "freeBalanceNegativeChallenge(struct IBalanceDecreasingTransaction.Proof[],address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "CollateralReservationsFacet": {
+  "reserveCollateral(address,uint256,uint256,address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "CollateralTypesFacet": {
+  "addCollateralType(struct CollateralType.Data)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralRatiosForToken(enum CollateralType.Class,contract IERC20,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "deprecateCollateralType(enum CollateralType.Class,contract IERC20,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "CoreVaultClientFacet": {
+  "transferToCoreVault(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "requestReturnFromCoreVault(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelReturnFromCoreVault(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "confirmReturnFromCoreVault(struct IPayment.Proof,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "redeemFromCoreVault(uint256,string)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "CoreVaultClientSettingsFacet": {
+  "initCoreVaultFacet(contract IICoreVaultManager,address payable,uint256,uint256,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "updateInterfacesAtCoreVaultDeploy()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "setCoreVaultManager(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setCoreVaultNativeAddress(address payable)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setCoreVaultTransferTimeExtensionSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setCoreVaultRedemptionFeeBIPS(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setCoreVaultMinimumAmountLeftBIPS(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setCoreVaultMinimumRedeemLots(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "executeGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "cancelGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "switchToProductionMode()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "EmergencyPauseFacet": {
+  "emergencyPause(bool,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "resetEmergencyPauseTotalDuration()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "EmergencyPauseTransfersFacet": {
+  "emergencyPauseTransfers(bool,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "resetEmergencyPauseTransfersTotalDuration()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "LiquidationFacet": {
+  "startLiquidation(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "liquidate(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "endLiquidation(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "MintingDefaultsFacet": {
+  "mintingPaymentDefault(struct IReferencedPaymentNonexistence.Proof,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "unstickMinting(struct IConfirmedBlockHeightExists.Proof,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "MintingFacet": {
+  "executeMinting(struct IPayment.Proof,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "selfMint(struct IPayment.Proof,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "mintFromFreeUnderlying(address,uint64)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "RedemptionConfirmationsFacet": {
+  "confirmRedemptionPayment(struct IPayment.Proof,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "RedemptionDefaultsFacet": {
+  "redemptionPaymentDefault(struct IReferencedPaymentNonexistence.Proof,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "finishRedemptionWithoutPayment(struct IConfirmedBlockHeightExists.Proof,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "RedemptionRequestsFacet": {
+  "redeem(uint256,string,address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "redeemFromAgent(address,address,uint256,string,address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "redeemFromAgentInCollateral(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "rejectInvalidRedemption(struct IAddressValidity.Proof,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "selfClose(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "convertDustToTicket(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "RedemptionTimeExtensionFacet": {
+  "initRedemptionTimeExtensionFacet(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setRedemptionPaymentExtensionSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "SettingsManagementFacet": {
+  "updateSystemContracts(address,contract IWNat)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentOwnerRegistry(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentVaultFactory(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralPoolFactory(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralPoolTokenFactory(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setPriceReader(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setFdcVerification(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCleanerContract(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCleanupBlockNumberManager(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "upgradeFAssetImplementation(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setTimeForPayment(uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setPaymentChallengeReward(uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMinUpdateRepeatTimeSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setLotSizeAmg(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMaxTrustedPriceAgeSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralReservationFeeBips(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setRedemptionFeeBips(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setRedemptionDefaultFactorVaultCollateralBIPS(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setConfirmationByOthersAfterSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setConfirmationByOthersRewardUSD5(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMaxRedeemedTickets(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setWithdrawalOrDestroyWaitMinSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAttestationWindowSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAverageBlockTimeMS(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMintingPoolHoldingsRequiredBIPS(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMintingCapAmg(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setTokenInvalidationTimeMinSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setVaultCollateralBuyForFlareFactorBIPS(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentExitAvailableTimelockSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentFeeChangeTimelockSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentMintingCRChangeTimelockSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setPoolExitCRChangeTimelockSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentTimelockedOperationWindowSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralPoolTokenTimelockSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setLiquidationStepSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setLiquidationPaymentFactors(uint256[],uint256[])": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMaxEmergencyPauseDurationSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setEmergencyPauseDurationResetAfterSeconds(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "SettingsReaderFacet": {},
+ "SystemInfoFacet": {},
+ "SystemStateManagementFacet": {
+  "attachController(bool)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "pauseMinting()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "unpauseMinting()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "UnderlyingBalanceFacet": {
+  "confirmTopupPayment(struct IPayment.Proof,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "announceUnderlyingWithdrawal(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "confirmUnderlyingWithdrawal(struct IPayment.Proof,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelUnderlyingWithdrawal(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "UnderlyingTimekeepingFacet": {
+  "updateCurrentBlock(struct IConfirmedBlockHeightExists.Proof)": [
+   "permisos",
+   "contabilidad",
+   "oraculos",
+   "cadenas",
+   "docs"
+  ]
+ },
+ "AssetManager": {
+  "fallback()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "receive()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "AssetManagerController": {
+  "initialize(contract IGovernanceSettings,address,address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "addAssetManager(contract IIAssetManager)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "removeAssetManager(contract IIAssetManager)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "upgradeTo(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "upgradeToAndCall(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentOwnerRegistry(contract IIAssetManager[],address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentVaultFactory(contract IIAssetManager[],address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralPoolFactory(contract IIAssetManager[],address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralPoolTokenFactory(contract IIAssetManager[],address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "upgradeAgentVaultsAndPools(contract IIAssetManager[],uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setPriceReader(contract IIAssetManager[],address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setFdcVerification(contract IIAssetManager[],address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCleanerContract(contract IIAssetManager[],address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCleanupBlockNumberManager(contract IIAssetManager[],address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "upgradeFAssetImplementation(contract IIAssetManager[],address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMinUpdateRepeatTimeSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setLotSizeAmg(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setTimeForPayment(contract IIAssetManager[],uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setPaymentChallengeReward(contract IIAssetManager[],uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMaxTrustedPriceAgeSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralReservationFeeBips(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setRedemptionFeeBips(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setRedemptionDefaultFactorVaultCollateralBIPS(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setConfirmationByOthersAfterSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setConfirmationByOthersRewardUSD5(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMaxRedeemedTickets(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setWithdrawalOrDestroyWaitMinSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAttestationWindowSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAverageBlockTimeMS(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMintingPoolHoldingsRequiredBIPS(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMintingCapAmg(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setTokenInvalidationTimeMinSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setVaultCollateralBuyForFlareFactorBIPS(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentExitAvailableTimelockSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentFeeChangeTimelockSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentMintingCRChangeTimelockSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setPoolExitCRChangeTimelockSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setAgentTimelockedOperationWindowSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralPoolTokenTimelockSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setLiquidationStepSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setLiquidationPaymentFactors(contract IIAssetManager[],uint256[],uint256[])": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setRedemptionPaymentExtensionSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "addCollateralType(contract IIAssetManager[],struct CollateralType.Data)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setCollateralRatiosForToken(contract IIAssetManager[],enum CollateralType.Class,contract IERC20,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "deprecateCollateralType(contract IIAssetManager[],enum CollateralType.Class,contract IERC20,uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "pauseMinting(contract IIAssetManager[])": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "unpauseMinting(contract IIAssetManager[])": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "updateContracts(contract IIAssetManager[])": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "emergencyPause(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "emergencyPauseTransfers(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "resetEmergencyPauseTotalDuration(contract IIAssetManager[])": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "addEmergencyPauseSender(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "removeEmergencyPauseSender(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setMaxEmergencyPauseDurationSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "setEmergencyPauseDurationResetAfterSeconds(contract IIAssetManager[],uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "updateContractAddresses(bytes32[],address[])": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "executeGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "cancelGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "switchToProductionMode()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "AssetManagerControllerProxy": {
+  "fallback()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "receive()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "CollateralPool": {
+  "initialize(address,address,address,uint32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "receive()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setPoolToken(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setExitCollateralRatioBIPS(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "enter()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "exit(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "exitTo(uint256,address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "selfCloseExit(uint256,bool,string,address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "selfCloseExitTo(uint256,bool,address payable,string,address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdrawFees(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdrawFeesTo(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "payFAssetFeeDebt(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "payout(address,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "depositNat()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "fAssetFeeDeposited(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "destroy(address payable)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeWNatContract(contract IWNat)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "delegate(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "undelegateAll()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "delegateGovernance(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "undelegateGovernance()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "claimDelegationRewards(contract IRewardManager,uint24,struct RewardsV2Interface.RewardClaimWithProof[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "claimAirdropDistribution(contract IDistributionToDelegators,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "optOutOfAirdrop(contract IDistributionToDelegators)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeTo(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "upgradeToAndCall(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "CollateralPoolFactory": {
+  "create(contract IIAssetManager,address,struct AgentSettings.Data)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "CollateralPoolToken": {
+  "initialize(address,string,string)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "mint(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "burn(address,uint256,bool)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cleanupExpiredTimelocks(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeTo(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "upgradeToAndCall(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "transfer(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "approve(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "transferFrom(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "increaseAllowance(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "decreaseAllowance(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "CollateralPoolTokenFactory": {
+  "create(contract IICollateralPool,string,string)": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "CoreVaultManager": {
+  "initialize(contract IGovernanceSettings,address,address,address,bytes32,string,string,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "confirmPayment(struct IPayment.Proof)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "requestTransferFromCoreVault(string,bytes32,uint128,bool)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelTransferRequestFromCoreVault(string)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "processEscrows(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "triggerInstructions()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "addAllowedDestinationAddresses(string[])": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "removeAllowedDestinationAddresses(string[])": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "addTriggeringAccounts(address[])": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "removeTriggeringAccounts(address[])": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "updateCustodianAddress(string)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "updateSettings(uint128,uint128,uint128,uint128)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "addPreimageHashes(bytes32[])": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "removeUnusedPreimageHashes(uint256)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setEscrowsFinished(bytes32[])": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "addEmergencyPauseSenders(address[])": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "removeEmergencyPauseSenders(address[])": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "pause()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "unpause()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "triggerCustomInstructions(bytes32)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "updateContractAddresses(bytes32[],address[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeTo(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "upgradeToAndCall(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "executeGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "switchToProductionMode()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "CoreVaultManagerProxy": {
+  "fallback()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "receive()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "DiamondLoupeFacet": {},
+ "FAsset": {
+  "initialize(string,string,string,string,uint8)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "initializeV1r1()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "setAssetManager(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "mint(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "burn(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "setCleanupBlockNumber(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "setCleanerContract(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "setCleanupBlockNumberManager(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "permit(address,address,uint256,uint256,uint8,bytes32,bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "upgradeTo(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "upgradeToAndCall(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "balanceHistoryCleanup(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "totalSupplyHistoryCleanup(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "transfer(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "approve(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "transferFrom(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "increaseAllowance(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ],
+  "decreaseAllowance(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "docs"
+  ]
+ },
+ "FAssetProxy": {
+  "fallback()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "receive()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ },
+ "FtsoV2PriceStore": {
+  "initialize(contract IGovernanceSettings,address,address,uint64,uint8,uint8)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "publishPrices(struct IPricePublisher.FeedWithProof[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "submitTrustedPrices(uint32,struct IPricePublisher.TrustedProviderFeed[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updateSettings(bytes21[],string[],int8[],uint16)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "setTrustedProviders(address[],uint8)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "updateContractAddresses(bytes32[],address[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "upgradeTo(address)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "upgradeToAndCall(address,bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "executeGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "cancelGovernanceCall(bytes)": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ],
+  "switchToProductionMode()": [
+   "permisos",
+   "dueno",
+   "inicializacion",
+   "docs"
+  ]
+ },
+ "FtsoV2PriceStoreProxy": {
+  "fallback()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ],
+  "receive()": [
+   "permisos",
+   "dueno",
+   "inicializacion"
+  ]
+ }
+}

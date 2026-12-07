@@ -1,0 +1,81 @@
+{
+ "slug": "2025-04-forte",
+ "fuente": "https://code4rena.com/reports/2025-04-forte-float128-solidity-library",
+ "hallazgos": [
+  {
+   "id": "H-01",
+   "sev": "H",
+   "titulo": "sqrt: el ajuste a 72 dígitos ocurre antes de dividir el exponente",
+   "clase": "contabilidad",
+   "archivos": [
+    "Float128.sol"
+   ],
+   "funciones": [
+    "sqrt"
+   ]
+  },
+  {
+   "id": "H-02",
+   "sev": "H",
+   "titulo": "sqrt(0) termina en silencio todo el flujo (stop)",
+   "clase": "bloqueo",
+   "archivos": [
+    "Float128.sol"
+   ],
+   "funciones": [
+    "sqrt"
+   ]
+  },
+  {
+   "id": "H-03",
+   "sev": "H",
+   "titulo": "ln acepta entradas no positivas",
+   "clase": "especificacion",
+   "archivos": [
+    "Ln.sol"
+   ],
+   "funciones": [
+    "ln"
+   ]
+  },
+  {
+   "id": "H-04",
+   "sev": "H",
+   "titulo": "eq compara bits crudos sin considerar la bandera L",
+   "clase": "contabilidad",
+   "archivos": [
+    "Float128.sol"
+   ],
+   "funciones": [
+    "eq"
+   ]
+  },
+  {
+   "id": "H-05",
+   "sev": "H",
+   "titulo": "toPackedFloat pierde precisión con mantisas entre M y L",
+   "clase": "contabilidad",
+   "archivos": [
+    "Float128.sol"
+   ],
+   "funciones": [
+    "toPackedFloat"
+   ]
+  },
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "Tamaño de mantisa inconsistente entre codificación y aritmética",
+   "clase": "contabilidad",
+   "archivos": [
+    "Float128.sol"
+   ],
+   "funciones": [
+    "add",
+    "sub",
+    "mul",
+    "div"
+   ]
+  }
+ ]
+}

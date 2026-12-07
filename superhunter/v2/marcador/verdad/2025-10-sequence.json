@@ -1,0 +1,83 @@
+{
+ "slug": "2025-10-sequence",
+ "fuente": "https://code4rena.com/reports/2025-10-sequence",
+ "hallazgos": [
+  {
+   "id": "H-01",
+   "sev": "H",
+   "titulo": "Firma encadenada sin bandera de checkpoint salta al checkpointer",
+   "clase": "firmas",
+   "archivos": [
+    "BaseSig.sol"
+   ],
+   "funciones": [
+    "recover",
+    "recoverChained"
+   ]
+  },
+  {
+   "id": "H-02",
+   "sev": "H",
+   "titulo": "Reproducción o adelanto parcial de llamadas de sesión",
+   "clase": "firmas",
+   "archivos": [
+    "Calls.sol",
+    "SessionSig.sol"
+   ],
+   "funciones": [
+    "execute",
+    "hashCallWithReplayProtection"
+   ]
+  },
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "Firmas de sesión se reproducen entre billeteras (sin dirección de la billetera)",
+   "clase": "firmas",
+   "archivos": [
+    "SessionSig.sol",
+    "SessionManager.sol"
+   ],
+   "funciones": [
+    "hashCallWithReplayProtection"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "Firmas estáticas atadas al caller revierten con ERC-4337",
+   "clase": "integracion",
+   "archivos": [
+    "ERC4337v07.sol",
+    "BaseAuth.sol"
+   ],
+   "funciones": [
+    "validateUserOp"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "recoverSapientSignature devuelve una constante",
+   "clase": "especificacion",
+   "archivos": [
+    "BaseAuth.sol"
+   ],
+   "funciones": [
+    "recoverSapientSignature"
+   ]
+  },
+  {
+   "id": "M-04",
+   "sev": "M",
+   "titulo": "Factory.deploy revierte si la cuenta ya existe",
+   "clase": "integracion",
+   "archivos": [
+    "Factory.sol"
+   ],
+   "funciones": [
+    "deploy"
+   ]
+  }
+ ]
+}

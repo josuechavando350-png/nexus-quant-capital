@@ -1,0 +1,65 @@
+{
+  "slug": "2025-10-sequence",
+  "hallazgos": [
+    {
+      "id": "N-01",
+      "sev": "H",
+      "titulo": "Chained signatures never consult the checkpointer: omitting the top-level checkpointer bit and placing the checkpointer inside the last chain part skips snapshotFor, so configurations already evicted by the checkpointer keep full control of the wallet",
+      "clase": "firmas",
+      "archivos": ["src/modules/auth/BaseSig.sol", "src/modules/auth/BaseAuth.sol"],
+      "funciones": ["recover", "recoverChained", "signatureValidation"],
+      "poc": true,
+      "poc_ruta": "test/nexus/CheckpointerBypass.t.sol",
+      "causa": "BaseSig.recover only fetches the snapshot when the TOP-LEVEL flag has bit 0x40. In recoverChained every part is recovered with _ignoreCheckpointer = true, and the last part receives `_checkpointer` from the top level (address(0) if the top flag lacks 0x40). With `_checkpointer == address(0)` the last part may set 0x40 itself: the checkpointer address is read from the part (so the imageHash still matches the wallet config that contains the checkpointer) but snapshotFor is never called and `_snapshot` stays empty, so the final `UnusedSnapshot` check is skipped. A one-part chained signature `0x01 | uint24 len | (0x44 | checkpointer | checkpoint | threshold | tree)` is enough.",
+      "impacto": "The checkpointer is the documented mechanism to evict signers of stale configurations on chains where the wallet is behind (README: only configurations not invalidated by the checkpointer are usable). Any signer set of an evicted configuration (rotated / compromised keys, removed co-signers) can still execute arbitrary transactions (drain funds, updateImageHash to lock out the real owners, updateImplementation) on every chain where the wallet has not been settled on-chain, and produce valid ERC-1271 / ERC-4337 signatures. PoC: wallet deployed with config A, checkpointer reports B (cp 2); the normal and the documented chained encodings revert with UnusedSnapshot, the one-part chained encoding drains 10 ETH and installs an attacker imageHash. The SUPERHUNTER invariant harness (testigo) finds it automatically."
+    },
+    {
+      "id": "N-02",
+      "sev": "M",
+      "titulo": "Session call signatures are not bound to the wallet nor to the batch: a call signed for one wallet can be replayed on any other wallet that authorised the same session key, and anyone can execute a truncated prefix of a session-signed batch",
+      "clase": "firmas",
+      "archivos": ["src/extensions/sessions/SessionSig.sol", "src/extensions/sessions/SessionManager.sol"],
+      "funciones": ["hashCallWithReplayProtection", "recoverSignature", "recoverSapientSignature"],
+      "poc": true,
+      "poc_ruta": "test/nexus/SessionCrossWalletReplay.t.sol",
+      "causa": "Each session call is signed over keccak(chainId, space, nonce, callIdx, hashCall(call)). The wallet address (verifying contract) and the rest of the payload (number of calls / other calls) are not part of the signed data, and the outer wallet signature for a session payload is just the public config tree, which anyone can rebuild.",
+      "impacto": "(1) Cross-wallet replay: a session key granted on several wallets (shared dApp/automation key) has its call for wallet W1 replayed by anyone on W2 at the same (space, nonce) -- PoC moves W2 tokens to W1's merchant without any signature for W2, violating the README 'Domain-Separated Signatures' invariant. (2) Batch truncation: a front-runner can submit only a prefix of a session-signed batch with the same nonce (atomicity broken); with a push-then-settle pattern (UniswapV2-style) the pushed tokens are stolen and the real batch can never run (BadNonce)."
+    },
+    {
+      "id": "N-03",
+      "sev": "M",
+      "titulo": "SessionManager tracks limits for msg.sender: when the wallet holding the session configuration is a nested sapient signer of another wallet, usage is read for the child but incrementUsageLimit is executed by the parent, so cumulative and value limits never accumulate",
+      "clase": "contabilidad",
+      "archivos": ["src/extensions/sessions/SessionManager.sol", "src/extensions/sessions/explicit/ExplicitSessionManager.sol", "src/extensions/sessions/explicit/PermissionValidator.sol", "src/modules/auth/BaseAuth.sol"],
+      "funciones": ["recoverSapientSignature", "_validateExplicitCall", "validatePermission", "incrementUsageLimit"],
+      "poc": true,
+      "poc_ruta": "test/nexus/NestedSessionLimits.t.sol",
+      "causa": "recoverSapientSignature uses `wallet = msg.sender` to read limitUsage and for the self-call ban. BaseAuth.recoverSapientSignature lets a Sequence wallet C act as a full-payload sapient signer of wallet P, so SessionManager is called by C while the payload (including the mandatory incrementUsageLimit first call) is executed by P. Usage is read from limitUsage[C] (always 0) and written to limitUsage[P]; payload.parentWallets is ignored.",
+      "impacto": "A session key with a cumulative cap (e.g. transfer <= 100 tokens total) on a child wallet can spend the cap on every transaction of the parent wallet (PoC: 4 x 100 = 400 drained with a 100 cap; control test shows the cap works when not nested). Same for valueLimit. Requires the supported nested-wallet configuration."
+    },
+    {
+      "id": "N-04",
+      "sev": "L",
+      "titulo": "behaviorOnError = 3 is decodable and signable but undefined: a failed call falls through and emits CallSucceeded without setting the error flag",
+      "clase": "especificacion",
+      "archivos": ["src/modules/Payload.sol", "src/modules/Calls.sol", "src/Guest.sol"],
+      "funciones": ["fromPackedCalls", "_execute", "_dispatchGuest"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "(flags & 0xC0) >> 6 can be 3; _execute only handles 0, 1 and 2.",
+      "impacto": "Misleading events / off-chain accounting; onlyFallback calls after it are skipped. No direct fund loss."
+    },
+    {
+      "id": "N-05",
+      "sev": "L",
+      "titulo": "A chained-signature part can itself be a chained signature, escaping the strictly decreasing checkpoint rule between outer parts",
+      "clase": "firmas",
+      "archivos": ["src/modules/auth/BaseSig.sol"],
+      "funciones": ["recover", "recoverChained"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "recover() on a part with flag 0x01 recurses into recoverChained with prevCheckpoint reset to max; the outer loop only compares the inner chain's last checkpoint.",
+      "impacto": "Spec deviation (a configuration may link to an older one); exploitation needs signatures from the newer configuration over a backwards update."
+    }
+  ]
+}

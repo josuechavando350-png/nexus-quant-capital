@@ -1,0 +1,283 @@
+{
+ "slug": "2025-05-blackhole",
+ "fuente": "https://code4rena.com/reports/2025-05-blackhole",
+ "hallazgos": [
+  {
+   "id": "H-01",
+   "sev": "H",
+   "titulo": "setRouter solo acepta la dirección cero",
+   "clase": "especificacion",
+   "archivos": [
+    "GenesisPoolManager.sol"
+   ],
+   "funciones": [
+    "setRouter"
+   ]
+  },
+  {
+   "id": "H-02",
+   "sev": "H",
+   "titulo": "Cualquiera drena el token de recompensa de GaugeFactoryCL",
+   "clase": "permisos",
+   "archivos": [
+    "GaugeFactoryCL.sol"
+   ],
+   "funciones": [
+    "createGauge"
+   ]
+  },
+  {
+   "id": "M-01",
+   "sev": "M",
+   "titulo": "calculate_rebase resta dos veces lo quemado en smNFT",
+   "clase": "contabilidad",
+   "archivos": [
+    "MinterUpgradeable.sol"
+   ],
+   "funciones": [
+    "calculate_rebase"
+   ]
+  },
+  {
+   "id": "M-02",
+   "sev": "M",
+   "titulo": "removeRole asigna roles indebidos",
+   "clase": "permisos",
+   "archivos": [
+    "PermissionsRegistry.sol"
+   ],
+   "funciones": [
+    "removeRole"
+   ]
+  },
+  {
+   "id": "M-03",
+   "sev": "M",
+   "titulo": "Recompensa fija de 1e10 en GaugeFactoryCL",
+   "clase": "contabilidad",
+   "archivos": [
+    "GaugeFactoryCL.sol"
+   ],
+   "funciones": [
+    "createEternalFarming"
+   ]
+  },
+  {
+   "id": "M-04",
+   "sev": "M",
+   "titulo": "claim_many no resuelve al dueño original del AVM",
+   "clase": "contabilidad",
+   "archivos": [
+    "RewardsDistributor.sol"
+   ],
+   "funciones": [
+    "claim_many"
+   ]
+  },
+  {
+   "id": "M-05",
+   "sev": "M",
+   "titulo": "Griefing de depositNativeToken con par pre-creado",
+   "clase": "adelanto",
+   "archivos": [
+    "GenesisPoolManager.sol"
+   ],
+   "funciones": [
+    "depositNativeToken"
+   ]
+  },
+  {
+   "id": "M-06",
+   "sev": "M",
+   "titulo": "Primer LP traba un par estable",
+   "clase": "bloqueo",
+   "archivos": [
+    "Pair.sol"
+   ],
+   "funciones": [
+    "_k",
+    "mint"
+   ]
+  },
+  {
+   "id": "M-07",
+   "sev": "M",
+   "titulo": "isGenesis no controla addLiquidity",
+   "clase": "permisos",
+   "archivos": [
+    "RouterV2.sol",
+    "Pair.sol"
+   ],
+   "funciones": [
+    "addLiquidity",
+    "mint"
+   ]
+  },
+  {
+   "id": "M-08",
+   "sev": "M",
+   "titulo": "Variable de retorno sombrea rewardRate",
+   "clase": "contabilidad",
+   "archivos": [
+    "GaugeCL.sol"
+   ],
+   "funciones": [
+    "notifyRewardAmount"
+   ]
+  },
+  {
+   "id": "M-09",
+   "sev": "M",
+   "titulo": "Swap quema fondos a la dirección cero",
+   "clase": "contabilidad",
+   "archivos": [
+    "RouterV2.sol"
+   ],
+   "funciones": [
+    "_swap"
+   ]
+  },
+  {
+   "id": "M-10",
+   "sev": "M",
+   "titulo": "Front-run de permit en RouterV2",
+   "clase": "adelanto",
+   "archivos": [
+    "RouterV2.sol"
+   ],
+   "funciones": [
+    "removeLiquidityWithPermit"
+   ]
+  },
+  {
+   "id": "M-11",
+   "sev": "M",
+   "titulo": "Llamada incorrecta en recoverERC20AndUpdateData",
+   "clase": "contabilidad",
+   "archivos": [
+    "BribeFactoryV3.sol"
+   ],
+   "funciones": [
+    "recoverERC20AndUpdateData"
+   ]
+  },
+  {
+   "id": "M-12",
+   "sev": "M",
+   "titulo": "deposit_for evade restricciones de votación por época",
+   "clase": "permisos",
+   "archivos": [
+    "VotingEscrow.sol"
+   ],
+   "funciones": [
+    "deposit_for"
+   ]
+  },
+  {
+   "id": "M-13",
+   "sev": "M",
+   "titulo": "Type hash de dominio EIP-712 no coincide",
+   "clase": "firmas",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-14",
+   "sev": "M",
+   "titulo": "Checkpoints se borran en transferFrom",
+   "clase": "contabilidad",
+   "archivos": [
+    "VotingDelegationLib.sol"
+   ],
+   "funciones": [
+    "moveTokenDelegates"
+   ]
+  },
+  {
+   "id": "M-15",
+   "sev": "M",
+   "titulo": "L2Governor.execute acepta propuestas vencidas o derrotadas",
+   "clase": "especificacion",
+   "archivos": [
+    "L2Governor.sol"
+   ],
+   "funciones": [
+    "execute"
+   ]
+  },
+  {
+   "id": "M-16",
+   "sev": "M",
+   "titulo": "getVotes usa block.number en lugar de block.timestamp",
+   "clase": "bordes",
+   "archivos": [
+    "BlackGovernor.sol"
+   ],
+   "funciones": [
+    "getVotes"
+   ]
+  },
+  {
+   "id": "M-17",
+   "sev": "M",
+   "titulo": "Votar varias veces transfiriendo NFTs",
+   "clase": "permisos",
+   "archivos": [
+    "BlackGovernor.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "M-18",
+   "sev": "M",
+   "titulo": "El status no se actualiza en BlackGovernor (nudge roto)",
+   "clase": "especificacion",
+   "archivos": [
+    "BlackGovernor.sol"
+   ],
+   "funciones": [
+    "execute"
+   ]
+  },
+  {
+   "id": "M-19",
+   "sev": "M",
+   "titulo": "El quorum no incluye votos en contra",
+   "clase": "especificacion",
+   "archivos": [
+    "BlackGovernor.sol"
+   ],
+   "funciones": []
+  },
+  {
+   "id": "M-20",
+   "sev": "M",
+   "titulo": "getsmNFTPastVotes revisa mal el poder de voto",
+   "clase": "especificacion",
+   "archivos": [
+    "BlackGovernor.sol"
+   ],
+   "funciones": [
+    "getsmNFTPastVotes"
+   ]
+  },
+  {
+   "id": "M-21",
+   "sev": "M",
+   "titulo": "Ajuste de emisiones ignorado arriba del umbral de cola",
+   "clase": "especificacion",
+   "archivos": [],
+   "funciones": []
+  },
+  {
+   "id": "M-22",
+   "sev": "M",
+   "titulo": "Deadlock de gobernanza por quorum desalineado",
+   "clase": "bloqueo",
+   "archivos": [
+    "BlackGovernor.sol"
+   ],
+   "funciones": []
+  }
+ ]
+}

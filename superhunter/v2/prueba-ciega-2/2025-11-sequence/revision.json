@@ -1,0 +1,195 @@
+{
+ "TrailsIntentEntrypoint": {
+  "depositToIntentWithPermit(address,address,uint256,uint256,address,uint256,uint256,uint256,address,uint8,bytes32,bytes32,uint8,bytes32,bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "depositToIntent(address,address,uint256,address,uint256,uint256,uint256,address,uint8,bytes32,bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "TrailsRouter": {
+  "receive()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "docs",
+   "inicializacion",
+   "cadenas"
+  ],
+  "execute(bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "pullAndExecute(address,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "pullAmountAndExecute(address,uint256,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "injectSweepAndCall(address,address,bytes,uint256,bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "injectAndCall(address,address,bytes,uint256,bytes32)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "sweep(address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "refundAndSweep(address,address,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "validateOpHashAndSweep(bytes32,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "handleSequenceDelegateCall(bytes32,uint256,uint256,uint256,uint256,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "__activateTstore()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "docs",
+   "integraciones"
+  ]
+ },
+ "TrailsRouterShim": {
+  "handleSequenceDelegateCall(bytes32,uint256,uint256,uint256,uint256,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "__activateTstore()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "docs",
+   "integraciones"
+  ]
+ }
+}
