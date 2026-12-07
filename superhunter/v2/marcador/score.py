@@ -13,7 +13,7 @@ Archivos por concurso (slug = nombre del repo de Code4rena):
 
 Uso:
   score.py sugerir <slug>           propone emparejamientos por archivos, funciones y clase (ayuda, no decide)
-  score.py calificar dev|cerrado|<slug>... [--json] [--juez]   (--juez usa calif_juez/ de un juez independiente)
+  score.py calificar dev|cerrado|tercera|<slug>... [--json] [--juez]   (--juez usa calif_juez/ de un juez independiente)
 """
 import json
 import sys
@@ -133,7 +133,7 @@ def main(argv):
     bench = json.loads((AQUI / "bench.json").read_text())
     slugs = []
     for a in argv[1:]:
-        if a in ("dev", "cerrado"):
+        if isinstance(bench.get(a), list):  # grupos: dev, cerrado, tercera...
             slugs += [c["slug"] for c in bench[a]]
         elif not a.startswith("--"):
             slugs.append(a)

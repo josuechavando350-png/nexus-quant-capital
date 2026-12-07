@@ -1,0 +1,57 @@
+{
+  "slug": "2026-08-firelight",
+  "hallazgos": [
+    {
+      "id": "N-01",
+      "sev": "L",
+      "sev_plataforma": "Low",
+      "titulo": "Cualquiera bloquea approveCurrentAssessment donando 1 wei del token del first-loss buffer: _executePayout usa min(perdida, balanceOf(flb)) sin acotar por la allowance",
+      "clase": "bloqueo",
+      "archivos": ["IncidentManager.sol"],
+      "funciones": ["_executePayout", "approveCurrentAssessment"],
+      "poc": true,
+      "poc_ruta": "test/nexus/FlbDonacion.t.sol",
+      "causa": "flbAmount = min(totalAssessmentLossFlb, flbToken.balanceOf(flbPayer)) y luego safeTransferFrom(flbPayer, receiver, flbAmount). El saldo lo puede subir cualquiera; la allowance no. Si el custodio del FLB aprobó exactamente su saldo (como el helper fundFlb de los tests del proyecto) o no usa FLB (saldo 0, sin allowance), 1 wei donado hace que transferFrom revierta.",
+      "impacto": "El pago del incidente aprobado revierte (los depósitos siguen bloqueados por hasActiveIncident); si el custodio no sube la allowance antes de que cierre la ventana de pago (periodo de captura + 1), el incidente expira sin pagarse a los compradores de cobertura. Sin ganancia para el atacante; se arregla aprobando max o usando min(saldo, allowance). Bajado a L: depende de cómo configure la allowance el custodio y el comentario del código ya la declara supuesto de confianza."
+    },
+    {
+      "id": "N-02",
+      "sev": "L",
+      "sev_plataforma": "Low",
+      "titulo": "Cobertura retroactiva dentro del periodo: las órdenes del periodo P se liquidan (y cobran la prima) después de iniciado P y aun así cubren incidentes capturados en P antes de la liquidación",
+      "clase": "especificacion",
+      "archivos": ["CoverOrderAllocator.sol", "IncidentManager.sol"],
+      "funciones": ["_settleCoverOrder", "addAssessmentLosses"],
+      "poc": true,
+      "poc_ruta": "test/nexus/CandidatosL.t.sol",
+      "causa": "commit/settle solo pueden ocurrir con currentPeriod == order.period (después de empezar P, más la gracia de hasta 8 h) y addAssessmentLosses solo exige orderPeriod == incident.period; no se guarda ni se compara el momento de liquidación contra captureTimestamp. El comprador puede revocar la allowance de la prima si no hubo incidente y dejarla si lo hubo (opción gratis).",
+      "impacto": "Selección adversa contra los LPs del vault: pueden pagar siniestros ocurridos antes de que se cobrara la prima. Depende de que el curador/asesor (roles de confianza) acepte esas pérdidas; por eso L."
+    },
+    {
+      "id": "N-03",
+      "sev": "L",
+      "sev_plataforma": "Low",
+      "titulo": "rescueWithdrawFromBlocklisted marca isWithdrawClaimed en un periodo que aún recibe solicitudes; si la cuenta se desbloquea y vuelve a pedir retiro en ese periodo, los fondos quedan atrapados para siempre",
+      "clase": "bloqueo",
+      "archivos": ["FirelightVault.sol", "FirelightVaultPredeposits.sol"],
+      "funciones": ["rescueWithdrawFromBlocklisted", "claimWithdraw", "_requestWithdraw"],
+      "poc": true,
+      "poc_ruta": "test/nexus/CandidatosL.t.sol",
+      "causa": "El rescate pone isWithdrawClaimed[periodo][from] = true aunque el periodo (currentPeriod()+1) siga abierto a nuevas solicitudes; _requestWithdraw no revisa esa bandera, y claimWithdraw y el propio rescate revierten AlreadyClaimedPeriod.",
+      "impacto": "Congelamiento permanente de la nueva solicitud del usuario (sin vía de rescate). Requiere la secuencia admin bloquear -> rescatar -> desbloquear dentro del mismo periodo y que el usuario vuelva a retirar; código idéntico en el vault de predepósitos (posiblemente conocido)."
+    },
+    {
+      "id": "N-04",
+      "sev": "L",
+      "sev_plataforma": "Low",
+      "titulo": "El vault acredita acciones por el monto pedido y no por lo recibido: con la comisión de transferencia de FAsset (transferFeeMillionths > 0) cada depósito diluye a los demás",
+      "clase": "contabilidad",
+      "archivos": ["FirelightVault.sol"],
+      "funciones": ["deposit", "mint", "_depositFunds"],
+      "poc": false,
+      "poc_ruta": "",
+      "causa": "FAsset.transferFrom entrega amount - fee al destino; _depositFunds acuña acciones y registra _totalAssets + assets como si hubiera llegado todo.",
+      "impacto": "Si la gobernanza de Flare activa la comisión de FXRP, el depositante obtiene acciones por activos que no aportó (dilución de LPs) y el checkpoint de totalAssets queda inflado hasta el siguiente flujo. Depende de configuración externa y existe igual en el vault ya desplegado."
+    }
+  ]
+}

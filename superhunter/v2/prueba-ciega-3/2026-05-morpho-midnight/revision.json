@@ -1,0 +1,500 @@
+{
+ "Midnight": {
+  "multicall(bytes[])": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setRoleSetter(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFeeSetter(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setFeeClaimer(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setTickSpacingSetter(address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMarketTickSpacing(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMarketSettlementFee(bytes32,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setDefaultSettlementFee(address,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setMarketContinuousFee(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setDefaultContinuousFee(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "claimSettlementFee(address,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "claimContinuousFee(struct Market,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "take(struct Offer,bytes,uint256,address,address,address,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdraw(struct Market,uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "repay(struct Market,uint256,address,address,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "supplyCollateral(struct Market,uint256,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "withdrawCollateral(struct Market,uint256,uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "liquidate(struct Market,uint256,uint256,uint256,address,bool,address,address,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setConsumed(bytes32,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "setIsAuthorized(address,bool,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "flashLoan(address[],uint256[],address,bytes)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "touchMarket(struct Market)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updatePositionView(struct Market,bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "updatePosition(struct Market,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "lastLossFactor(bytes32,address)": [
+   "contabilidad",
+   "docs"
+  ],
+  "collateralBitmap(bytes32,address)": [
+   "contabilidad",
+   "docs"
+  ],
+  "collateral(bytes32,address,uint256)": [
+   "contabilidad",
+   "docs"
+  ],
+  "toId(struct Market)": [
+   "contabilidad",
+   "docs",
+   "cadenas",
+   "inicializacion",
+   "bloqueos"
+  ],
+  "toMarket(bytes32)": [
+   "contabilidad",
+   "docs",
+   "cadenas",
+   "inicializacion",
+   "bloqueos"
+  ],
+  "creditOf(bytes32,address)": [
+   "contabilidad",
+   "docs"
+  ],
+  "debtOf(bytes32,address)": [
+   "contabilidad",
+   "docs"
+  ],
+  "totalUnits(bytes32)": [
+   "contabilidad",
+   "docs"
+  ],
+  "lossFactor(bytes32)": [
+   "contabilidad",
+   "docs"
+  ],
+  "tickSpacing(bytes32)": [
+   "contabilidad",
+   "docs"
+  ],
+  "withdrawable(bytes32)": [
+   "contabilidad",
+   "docs"
+  ],
+  "settlementFeeCbps(bytes32)": [
+   "contabilidad",
+   "docs"
+  ],
+  "continuousFee(bytes32)": [
+   "contabilidad",
+   "docs"
+  ],
+  "continuousFeeCredit(bytes32)": [
+   "contabilidad",
+   "docs"
+  ],
+  "pendingFee(bytes32,address)": [
+   "contabilidad",
+   "docs"
+  ],
+  "lastAccrual(bytes32,address)": [
+   "contabilidad",
+   "docs"
+  ],
+  "liquidationLocked(bytes32,address)": [
+   "contabilidad",
+   "docs"
+  ],
+  "isHealthy(struct Market,bytes32,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "settlementFee(bytes32,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "oraculos",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "EcrecoverAuthorizer": {
+  "setIsAuthorized(struct Authorization,struct Signature)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "integraciones",
+   "cadenas",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "MidnightBundles": {
+  "buyWithUnitsTargetAndWithdrawCollateral(uint256,uint256,address,struct TokenPermit,struct Take[],struct CollateralWithdrawal[],address,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "integraciones",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "supplyCollateralAndSellWithUnitsTarget(uint256,uint256,address,address,struct CollateralSupply[],struct Take[],uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "integraciones",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "buyWithAssetsTargetAndWithdrawCollateral(uint256,uint256,address,struct TokenPermit,struct Take[],struct CollateralWithdrawal[],address,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "integraciones",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "supplyCollateralAndSellWithAssetsTarget(uint256,uint256,address,address,struct CollateralSupply[],struct Take[],uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "integraciones",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ],
+  "repayAndWithdrawCollateral(struct Market,uint256,address,struct TokenPermit,struct CollateralWithdrawal[],address,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "integraciones",
+   "inicializacion",
+   "reentrada",
+   "economia",
+   "docs"
+  ]
+ },
+ "EcrecoverRatifier": {
+  "cancelRoot(address,bytes32)": [
+   "permisos",
+   "cadenas",
+   "docs",
+   "integraciones",
+   "bloqueos",
+   "reentrada",
+   "inicializacion"
+  ],
+  "isRatified(struct Offer,bytes)": [
+   "permisos",
+   "cadenas",
+   "docs",
+   "integraciones",
+   "bloqueos",
+   "reentrada",
+   "inicializacion"
+  ]
+ },
+ "SetterRatifier": {
+  "setIsRootRatified(address,bytes32,bool)": [
+   "permisos",
+   "cadenas",
+   "docs",
+   "integraciones",
+   "bloqueos",
+   "reentrada",
+   "inicializacion"
+  ],
+  "isRatified(struct Offer,bytes)": [
+   "permisos",
+   "cadenas",
+   "docs",
+   "integraciones",
+   "bloqueos",
+   "reentrada",
+   "inicializacion"
+  ]
+ }
+}

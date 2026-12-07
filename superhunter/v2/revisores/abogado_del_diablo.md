@@ -15,5 +15,8 @@ Ojo con bajar de más (en la segunda prueba ciega, 9 hallazgos H/M reales se rep
   actuando normalmente (p. ej. setRouter con la condición invertida, o un TWAP que siempre es igual al spot).
 - "Falta de validación" baja a L solo si no hay camino a pérdida, congelamiento o función rota.
 - Una función pública sin control de acceso que mueve fondos del protocolo es H aunque "parezca de admin".
+- Regla dura (tercera prueba, Firelight): si una acción NORMAL de un rol (rescate, pausa, cambio de parámetro dentro de
+  su rango) deja fondos de usuarios congelados o perdidos, en Immunefi es High. No se debate: se demuestra con PoC
+  y se reporta con esa severidad.
 Severidad con la guía de Code4rena: H = activos robados, perdidos o congelados directamente; M = la función o la disponibilidad
 del protocolo se rompe, o se pierden fondos bajo condiciones externas plausibles; L = lo demás.

@@ -1,0 +1,947 @@
+{
+ "CfdClosePreview": {},
+ "CfdEngine": {
+  "setDependencies(address,address,address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "setPool(address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "setTerminalNavBook(address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "setOrderRouter(address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "absorbReservedExecutionBounty(address,uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "creditBounty(address,address,uint256,uint256,uint64)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "addMargin(address,uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "realizeCarryBeforeMarginChange(address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "settleTraderClaim(address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "reserveCloseOrderExecutionBounty(address,uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "recapitalizePool(uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "clearDegradedMode()": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "applyRiskConfig(struct ICfdEngineAdminHost.EngineRiskConfig)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "applyCalendarConfig(struct ICfdEngineAdminHost.EngineCalendarConfig)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "applyFreshnessConfig(struct ICfdEngineAdminHost.EngineFreshnessConfig)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "checkWithdraw(address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "proposeProtocolTreasury(address,uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "cancelProtocolTreasuryProposal()": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "setProtocolTreasury(address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ],
+  "setProtocolTreasury(address,uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "reentrada",
+   "inicializacion"
+  ]
+ },
+ "CfdEngineAccountLens": {},
+ "CfdEngineAdmin": {},
+ "CfdEngineLens": {},
+ "CfdEngineOpenQuoter": {},
+ "CfdEnginePlanner": {},
+ "CfdEnginePlanningReader": {},
+ "CfdEngineProtocolLens": {},
+ "CfdEngineSettlementSidecar": {
+  "validateWithdraw(address)": [
+   "permisos",
+   "oraculos",
+   "contabilidad"
+  ],
+  "reserveCloseOrderExecutionBounty(address,uint256)": [
+   "permisos",
+   "oraculos",
+   "contabilidad"
+  ]
+ },
+ "CfdOrderPolicyEvaluator": {},
+ "EmergencyPauseCoordinator": {},
+ "HousePool": {
+  "activateTrading()": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "accountExcess()": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "sweepExcess(address,uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "payOut(address,uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "recordClaimantInflow(uint256,enum IHousePool.ClaimantInflowKind,enum IHousePool.ClaimantInflowCashMode)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "assignUnassignedAssets(bool,address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "initializeSeedPosition(bool,uint256,address)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "reserveSeniorDeposit(uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "releaseSeniorDepositReservation(uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "settleLpEpoch(uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ],
+  "reconcile()": [
+   "permisos",
+   "dueno",
+   "contabilidad",
+   "bloqueos",
+   "oraculos",
+   "economia"
+  ]
+ },
+ "HousePoolRedemptionMathSidecar": {},
+ "MarginClearinghouse": {
+  "setEngine(address)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "rescueToken(address,address)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "deposit(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "depositMargin(uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "depositFor(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "withdraw(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "withdrawMargin(uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "lockPositionMargin(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "unlockPositionMargin(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "unlockCloseMargin(address,uint256,uint256,uint256,uint256,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "reserveCommittedOrderMargin(address,uint64,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "releaseOrderReservationForTerminalCleanup(uint64)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "releaseInvalidatedOrderReserves(address,uint64[],uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "releaseReservedExecutionBountyToSource(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "lockReservedSettlement(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "unlockReservedSettlement(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "lockVpiRebateReserve(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "reclassifyPnlPledgeToVpiRebateReserve(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "releaseVpiRebateReserve(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "consumeVpiRebateReserve(address,address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "consumeActionCharge(address,uint256,uint256,uint256,address,address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "releaseLiquidationReserve(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "reclassifyPnlPledgeToLiquidationReserve(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "settleAssets(address,int256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "creditPnlPledge(address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "recordBountyReservation(address,enum IMarginClearinghouse.BountyKind,uint64,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "recoverExpiredBounty(address,uint64,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "takeBountyReservation(address,enum IMarginClearinghouse.BountyKind,uint64)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ],
+  "transferReservedSettlement(address,address,uint256)": [
+   "permisos",
+   "contabilidad",
+   "reentrada",
+   "bloqueos",
+   "integraciones"
+  ]
+ },
+ "OrderLifecycleBook": {},
+ "OrderRecoverySidecar": {},
+ "OrderRouter": {
+  "commitOrder(struct OrderV3Types.OrderRequest)": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "commitProtectedOpen(address,struct OrderV3Types.OrderRequest)": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "commitProtectedClose(address,struct OrderV3Types.OrderRequest,uint256)": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "commitProtectionCloseAttempt(uint64,address,enum CfdTypes.Side,uint256)": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "executeCommitOrderItem()": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "expireMismatchedOrderFromSidecar(uint64)": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "settleOrderFromSidecar(uint64,bool,enum OrderV3Types.TerminalReason,address,uint256,uint256,uint64)": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "refundRiskOffOrderFromSidecar(uint64,uint64)": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "sendEthFromSidecar(address,uint256)": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "updateMarkPrice(bytes[])": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "executePositionProtectionTriggerItem()": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ],
+  "settleLpEpoch(bytes[])": [
+   "permisos",
+   "reentrada",
+   "contabilidad"
+  ]
+ },
+ "OrderRouterAdmin": {},
+ "OrderRouterExecutionSidecar": {
+  "executeOrder(uint64,bytes[])": [
+   "oraculos"
+  ],
+  "executeOrderBatch(uint64,bytes[])": [
+   "oraculos"
+  ]
+ },
+ "OrderRouterLiquidationBatchSidecar": {
+  "commitOrder(struct OrderV3Types.OrderRequest)": [
+   "permisos",
+   "contabilidad",
+   "oraculos"
+  ],
+  "commitProtectedOpen(address,struct OrderV3Types.OrderRequest)": [
+   "permisos",
+   "contabilidad",
+   "oraculos"
+  ],
+  "commitProtectedClose(address,struct OrderV3Types.OrderRequest,uint256)": [
+   "permisos",
+   "contabilidad",
+   "oraculos"
+  ],
+  "commitProtectionCloseAttempt(uint64,address,enum CfdTypes.Side,uint256)": [
+   "permisos",
+   "contabilidad",
+   "oraculos"
+  ]
+ },
+ "PerpsPublicLens": {},
+ "PletherOracle": {
+  "updatePrice(address,bytes[],enum IPletherOracle.PriceMode)": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ],
+  "updatePrice(address,bytes[])": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ],
+  "updateOrderExecutionPrice(address,bytes[],struct IPletherOracle.OrderExecutionRequest)": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ],
+  "updateBatchOrderExecutionPrice(address,bytes[],struct IPletherOracle.OrderExecutionRequest,struct IPletherOracle.BatchOrderPriceCache)": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ],
+  "updateLiquidationBatchPrice(address,bytes[])": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ],
+  "updateLiquidationPrice(address,bytes[],address)": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ],
+  "claimEthRefund()": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ],
+  "claimEthRefundTo(address payable)": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ],
+  "applyConfig(struct IPletherOracle.OracleConfig)": [
+   "permisos",
+   "oraculos",
+   "integraciones",
+   "reentrada",
+   "economia",
+   "cadenas",
+   "bloqueos"
+  ]
+ },
+ "PositionProtectionBook": {},
+ "SettlementMonitorLens": {},
+ "SettlementMonitorLensSidecar": {},
+ "TerminalNavBookV2": {},
+ "TrancheVault": {
+  "setOperator(address,bool)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "proposeMaintenanceFeeConfig(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "finalizeMaintenanceFeeConfig()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "cancelMaintenanceFeeConfigProposal()": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "requestDeposit(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "requestDeposit(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "requestRedeem(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "requestRedeemFromClaimableDeposit(uint256,uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "cancelPendingDeposit(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "cancelPendingDeposit(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "cancelRedeemRequest(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "cancelRedeemRequest(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "claimRedeemRefund(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "deposit(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "deposit(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "claimDeposit(uint256,uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "claimDepositShares(uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "mint(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "mint(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "withdraw(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "redeem(uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "claimRedeem(uint256,uint256,address,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "finalizeDepositEpochFromPool(uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "fundRedeemEpoch(uint256,uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "refundRedeemEpochRemainder(uint256,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "bootstrapMint(uint256,address)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "configureSeedPosition(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "transfer(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "approve(address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ],
+  "transferFrom(address,address,uint256)": [
+   "permisos",
+   "dueno",
+   "bloqueos",
+   "contabilidad",
+   "reentrada",
+   "economia",
+   "inicializacion",
+   "docs"
+  ]
+ }
+}
